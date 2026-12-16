@@ -647,37 +647,36 @@
       html { scroll-behavior: auto !important; }
     }
 
-    /* Unified navigation: show the same section links on phones and laptops. */
+    /* Mobile: keep the compact brand header and move section links to a floating bottom bar. */
     @media (max-width: 1279px) {
       .cafey-nav {
         display: flex;
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
         justify-content: space-between;
-        gap: 8px 10px;
+        gap: 8px;
         padding: 10px 12px;
         border-radius: 20px;
       }
-      .cafey-nav > a { order: 1; }
-      .cafey-nav > div:last-child { order: 2; margin-left: auto; }
-      #primary-nav-links {
+      .cafey-nav > a { flex: 1 1 auto; min-width: 0; }
+      .cafey-nav > div:last-child { margin-left: auto; }
+      #primary-nav-links { display: none !important; }
+      #mobile-quick-dock {
         display: flex !important;
-        order: 3;
-        flex: 0 0 100%;
-        width: 100%;
         justify-content: flex-start;
-        gap: 5px;
-        overflow-x: auto;
-        overflow-y: hidden;
         white-space: nowrap;
-        padding: 3px 1px 5px;
         scrollbar-width: none;
         -webkit-overflow-scrolling: touch;
-        mask-image: linear-gradient(to right, #000 0%, #000 92%, transparent 100%);
+        padding: 7px 8px;
+        padding-bottom: max(7px, env(safe-area-inset-bottom));
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--bg-elevated) 88%, transparent);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
       }
-      #primary-nav-links::-webkit-scrollbar { display: none; }
-      #primary-nav-links .nav-link { flex: 0 0 auto; font-size: 12px; padding: 8px 10px; }
-      #mobile-quick-dock { display: none !important; }
-      main { padding-top: 9.5rem; }
+      #mobile-quick-dock::-webkit-scrollbar { display: none; }
+      #mobile-quick-dock .nav-link { flex: 0 0 auto; font-size: 11px; padding: 9px 11px; }
+      main { padding-top: 7.5rem; padding-bottom: 5.5rem; }
+      body { padding-bottom: 4.5rem; }
     }
     @media (max-width: 639px) {
       .cafey-nav { width: min(calc(100% - 1rem), 80rem); gap: 7px 6px; padding: 8px 9px; }
@@ -687,8 +686,8 @@
       .cafey-nav > a .font-kannada { font-size: 10px; }
       #live-status-text { max-width: 104px; font-size: 9px; }
       #theme-toggle-btn, #open-tray-btn { min-height: 34px; padding: 6px 8px; font-size: 10px; }
-      #primary-nav-links .nav-link { font-size: 11px; padding: 7px 9px; }
-      main { padding-top: 9rem; }
+      #mobile-quick-dock .nav-link { font-size: 10px; padding: 8px 9px; }
+      main { padding-top: 7.2rem; }
     }
   </style>
 </head>
@@ -846,25 +845,16 @@
     </nav>
   </header>
 
-  <!-- Mobile Bottom Floating Quick-Action Dock (< 768px) -->
-  <div id="mobile-quick-dock" class="mobile-quick-dock min-[1280px]:hidden fixed bottom-3 inset-x-3 z-40 rounded-2xl surface-glass border border-[var(--border-strong)] shadow-2xl px-2 py-2 grid grid-cols-4 gap-1 text-center">
-    <a href="tel:+919019596754" class="flex flex-col items-center justify-center py-1.5 rounded-xl hover:bg-[#234B43]/10 text-[11px] font-medium">
-      <span class="text-sm">📞</span>
-      <span>Call</span>
-    </a>
-    <a href="https://maps.app.goo.gl/h7PQkc6VV8g8twqb7" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center py-1.5 rounded-xl hover:bg-[#234B43]/10 text-[11px] font-medium">
-      <span class="text-sm">📍</span>
-      <span>Maps</span>
-    </a>
-    <a href="#menu-boards" data-scroll-to="#menu-boards" class="flex flex-col items-center justify-center py-1.5 rounded-xl hover:bg-[#234B43]/10 text-[11px] font-medium">
-      <span class="text-sm">📋</span>
-      <span>Menu</span>
-    </a>
-    <a href="#visit-reserve" data-scroll-to="#visit-reserve" class="flex flex-col items-center justify-center py-1.5 rounded-xl bg-[#234B43] text-[#FFF3D6] text-[11px] font-semibold">
-      <span class="text-sm">🪑</span>
-      <span>Reserve</span>
-    </a>
-  </div>
+  <!-- Mobile Bottom Floating Section Navigation (desktop keeps the header links) -->
+  <nav id="mobile-quick-dock" aria-label="Mobile Section Navigation" class="mobile-quick-dock min-[1280px]:hidden fixed bottom-3 inset-x-3 z-40 rounded-2xl surface-glass border border-[var(--border-strong)] shadow-2xl px-2 py-2 flex items-center gap-1 overflow-x-auto text-center">
+    <a href="#inside-space" data-scroll-to="#inside-space" class="nav-link flex-none text-[11px]">The Space</a>
+    <a href="#signature-plates" data-scroll-to="#signature-plates" class="nav-link flex-none text-[11px]">Plates &amp; Pours</a>
+    <a href="#brew-customizer" data-scroll-to="#brew-customizer" class="nav-link flex-none text-[11px]">Customizer</a>
+    <a href="#menu-boards" data-scroll-to="#menu-boards" class="nav-link flex-none text-[11px]">4-Panel Menu</a>
+    <a href="#seating-zones" data-scroll-to="#seating-zones" class="nav-link flex-none text-[11px]">Zones</a>
+    <a href="#lookbook-gallery" data-scroll-to="#lookbook-gallery" class="nav-link flex-none text-[11px]">Gallery</a>
+    <a href="#visitor-faq" data-scroll-to="#visitor-faq" class="nav-link flex-none text-[11px]">FAQ</a>
+  </nav>
 
   <main id="top" class="relative z-20 pt-24 sm:pt-28">
 
