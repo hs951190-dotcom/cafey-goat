@@ -1,0 +1,3428 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>cafey Goat · ಕೆಫೆ ಗೋಟ್ | Specialty Coffee &amp; Bistro — Dollars Colony, Bengaluru</title>
+  <meta name="description" content="cafey Goat (ಕೆಫೆ ಗೋಟ್) — Specialty espresso, rosetta lattes, Belgian hot chocolate, burgers &amp; wings in Dollars Colony, R.M.V. 2nd Stage, Bengaluru. Open daily till 11 PM." />
+
+  <!-- Google Fonts: Rounded Geometric Display, Editorial Serif, Kannada Script & Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Kannada:wght@500;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Outfit', 'sans-serif'],
+            serif: ['Fraunces', 'serif'],
+            kannada: ['Noto Sans Kannada', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lenis Smooth Scroll, GSAP + ScrollTrigger & Anime.js -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+
+  <style>
+    /* ==========================================================================
+       1. MATERIAL TOKENS — DAYLIGHT PLASTER MODE & NOCTURNAL SIGNAGE DARK MODE
+       ========================================================================== */
+    :root {
+      --bg-primary: #F4EFE6;
+      --bg-elevated: #FAF7F2;
+      --bg-glass: rgba(250, 247, 242, 0.84);
+      --accent-teal: #234B43;
+      --accent-teal-hover: #1A3A34;
+      --accent-celadon: #8EA89B;
+      --accent-teak: #9C6B3F;
+      --accent-rattan: #D5B588;
+      --accent-neon-warm: #FFF3D6;
+      --text-primary: #182420;
+      --text-secondary: #52615B;
+      --border-subtle: rgba(35, 75, 67, 0.14);
+      --border-strong: rgba(35, 75, 67, 0.28);
+      --neon-glow: none;
+      --bean-relief-opacity: 0.055;
+    }
+
+    html.dark {
+      --bg-primary: #0E1614;
+      --bg-elevated: #15221F;
+      --bg-glass: rgba(21, 34, 31, 0.82);
+      --accent-teal: #2E6358;
+      --accent-teal-hover: #38776A;
+      --accent-celadon: #9BB8A9;
+      --accent-teak: #C8925E;
+      --accent-rattan: #E2C69B;
+      --accent-neon-warm: #FFF3D6;
+      --text-primary: #F5F0E6;
+      --text-secondary: #B4C2BC;
+      --border-subtle: rgba(255, 243, 214, 0.12);
+      --border-strong: rgba(255, 243, 214, 0.24);
+      --neon-glow: 0 0 26px rgba(255, 238, 195, 0.42);
+      --bean-relief-opacity: 0.04;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Outfit', sans-serif;
+      transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease;
+    }
+
+    /* Lenis Smooth Scroll Recommended Styles */
+    html.lenis, html.lenis body {
+      height: auto;
+    }
+    .lenis.lenis-smooth {
+      scroll-behavior: auto !important;
+    }
+    .lenis.lenis-smooth [data-lenis-prevent] {
+      overscroll-behavior: contain;
+    }
+
+    /* Top Scroll Progress Hairline */
+    #scroll-progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 60;
+      background: linear-gradient(90deg, #234B43, #9C6B3F, #FFF3D6);
+      box-shadow: 0 0 12px rgba(255, 243, 214, 0.6);
+      pointer-events: none;
+    }
+
+    /* Tactile Plaster Grain + Embossed Coffee Bean Relief Backdrop */
+    .plaster-canvas {
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(213, 181, 136, 0.14), transparent 42%),
+        radial-gradient(circle at 84% 76%, rgba(35, 75, 67, 0.10), transparent 48%);
+    }
+
+    /* Fluted Forest-Teal Counter Ribbing */
+    .fluted-teal-panel {
+      background-color: #234B43;
+      background-image: repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.04) 0px,
+        rgba(255, 255, 255, 0.04) 6px,
+        rgba(0, 0, 0, 0.14) 6px,
+        rgba(0, 0, 0, 0.14) 12px
+      );
+    }
+
+    /* High-Contrast Theme-Adaptive Fluted Footer */
+    .footer-fluted-surface {
+      background-color: #1A3A34;
+      color: #F5F0E6;
+      background-image:
+        radial-gradient(circle at 82% 18%, rgba(255, 243, 214, 0.10), transparent 45%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.025) 0px,
+          rgba(255, 255, 255, 0.025) 7px,
+          rgba(0, 0, 0, 0.18) 7px,
+          rgba(0, 0, 0, 0.18) 14px
+        );
+    }
+    html.dark .footer-fluted-surface {
+      background-color: #0B1210;
+      background-image:
+        radial-gradient(circle at 82% 18%, rgba(255, 243, 214, 0.08), transparent 45%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 243, 214, 0.02) 0px,
+          rgba(255, 243, 214, 0.02) 7px,
+          rgba(0, 0, 0, 0.32) 7px,
+          rgba(0, 0, 0, 0.32) 14px
+        );
+    }
+
+    /* Vertical Teak Architectural Slats */
+    .teak-slats-accent {
+      background-color: #9C6B3F;
+      background-image: repeating-linear-gradient(
+        90deg,
+        rgba(255, 243, 214, 0.08) 0px,
+        rgba(255, 243, 214, 0.08) 4px,
+        rgba(24, 14, 6, 0.22) 4px,
+        rgba(24, 14, 6, 0.22) 9px
+      );
+    }
+
+    /* Carrara Marble Surface */
+    .surface-marble {
+      background-color: var(--bg-elevated);
+      background-image: linear-gradient(125deg, rgba(255,255,255,0.22) 0%, transparent 45%, rgba(142,168,155,0.06) 100%);
+    }
+
+    .surface-glass {
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    /* Illuminated Signage Halo in Dark Mode */
+    html.dark .signage-neon-text {
+      color: #FFF3D6;
+      text-shadow: 0 0 24px rgba(255, 238, 195, 0.45);
+    }
+
+    /* Custom Traced Goat Brand Emblem Styling & Prance Micro-Animation */
+    .cafey-goat-emblem-wrap {
+      color: #234B43;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease, color 0.4s ease;
+    }
+    html.dark .cafey-goat-emblem-wrap {
+      color: #FFF3D6;
+      filter: drop-shadow(0 0 10px rgba(255, 238, 195, 0.48));
+    }
+    .group:hover .cafey-goat-emblem-wrap,
+    .cafey-goat-emblem-wrap:hover {
+      transform: translateY(-2px) rotate(-4deg) scale(1.06);
+    }
+
+    @keyframes slowSpinSeal {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .goat-seal-ring {
+      animation: slowSpinSeal 28s linear infinite;
+    }
+
+    /* ==========================================================================
+       2. MAGIC UI BORDER BEAM & ACETERNITY SPOTLIGHT
+       ========================================================================== */
+    .border-beam-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .border-beam-card::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: conic-gradient(from var(--beam-angle, 0deg), transparent 70%, #D5B588 85%, #FFF3D6 95%, transparent 100%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: spinBeam 5.5s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes spinBeam {
+      to { --beam-angle: 360deg; }
+    }
+    @property --beam-angle {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    #cursor-spotlight {
+      background: radial-gradient(
+        520px circle at var(--spot-x, 50%) var(--spot-y, 25%),
+        rgba(255, 243, 214, 0.12),
+        transparent 70%
+      );
+    }
+    html:not(.dark) #cursor-spotlight {
+      background: radial-gradient(
+        520px circle at var(--spot-x, 50%) var(--spot-y, 25%),
+        rgba(213, 181, 136, 0.16),
+        transparent 70%
+      );
+    }
+
+    /* ==========================================================================
+       3. MAGIC UI DUAL-TRACK KINETIC MARQUEE
+       ========================================================================== */
+    .marquee-skew-shell {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeLeft 34s linear infinite;
+    }
+    .marquee-track-reverse {
+      display: flex;
+      width: max-content;
+      animation: marqueeRight 38s linear infinite;
+    }
+    .marquee-container:hover .marquee-track,
+    .marquee-container:hover .marquee-track-reverse {
+      animation-play-state: paused;
+    }
+    @keyframes marqueeLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes marqueeRight {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+
+    /* ==========================================================================
+       4. 3D CURVED CYLINDRICAL TILTED GRID HERO (16-SLICE COMPOSITOR BAND)
+       ========================================================================== */
+    #tilted-cylinder-hero {
+      position: relative;
+      height: 520px;
+      overflow: hidden;
+    }
+    @media (min-width: 640px) {
+      #tilted-cylinder-hero {
+        height: 560px;
+      }
+    }
+    .tgh-stage-3d {
+      transform-style: preserve-3d;
+    }
+    .tgh-edge-fade-left {
+      background: linear-gradient(90deg, var(--bg-elevated) 10%, transparent 100%);
+    }
+    .tgh-edge-fade-right {
+      background: linear-gradient(270deg, var(--bg-elevated) 10%, transparent 100%);
+    }
+
+    /* ==========================================================================
+       5. LIQUID FILL BUTTONS, SPECULAR TILT & ORGANIC STEAM
+       ========================================================================== */
+    .liquid-btn {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, background-color 0.3s ease, border-color 0.3s ease;
+    }
+    .liquid-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(115deg, transparent 20%, rgba(255, 243, 214, 0.26) 50%, transparent 80%);
+      transform: translateX(-120%);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .liquid-btn:hover::before {
+      transform: translateX(120%);
+    }
+    .liquid-btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: radial-gradient(circle at var(--btn-x, 50%) var(--btn-y, 50%), rgba(255, 243, 214, 0.28) 0%, transparent 68%);
+      transform: scale(0.4);
+      opacity: 0;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+    .liquid-btn:hover::after {
+      transform: scale(1.8);
+      opacity: 1;
+    }
+    .liquid-btn:hover {
+      box-shadow: 0 10px 26px -6px rgba(35, 75, 67, 0.38);
+    }
+    html.dark .liquid-btn:hover {
+      box-shadow: 0 10px 28px -6px rgba(255, 243, 214, 0.22);
+    }
+    .liquid-btn:active {
+      transform: scale(0.95) !important;
+    }
+
+    /* Click Ripple Wave */
+    .btn-ripple-wave {
+      position: absolute;
+      border-radius: 9999px;
+      background: rgba(255, 243, 214, 0.42);
+      transform: scale(0);
+      animation: rippleExpand 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      pointer-events: none;
+      z-index: 1;
+    }
+    @keyframes rippleExpand {
+      to {
+        transform: scale(3.5);
+        opacity: 0;
+      }
+    }
+
+    /* Floating Ambient Golden Crema & Botanical Motes */
+    @keyframes floatMote {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.22; }
+      50% { transform: translate3d(14px, -26px, 0) scale(1.25); opacity: 0.55; }
+    }
+    .ambient-mote {
+      position: fixed;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 5;
+      background: radial-gradient(circle, #D5B588 0%, transparent 70%);
+      animation: floatMote var(--mote-dur, 9s) ease-in-out var(--mote-delay, 0s) infinite;
+    }
+    html.dark .ambient-mote {
+      background: radial-gradient(circle, #FFF3D6 0%, transparent 70%);
+    }
+
+    /* Animated V60 Dripper & Crema Wave */
+    @keyframes dripDrop {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      35% { opacity: 1; }
+      85% { transform: translateY(22px) scale(1); opacity: 0.9; }
+      100% { transform: translateY(28px) scale(0.4); opacity: 0; }
+    }
+    .v60-drop {
+      animation: dripDrop 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    .liquid-btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: radial-gradient(circle at center, rgba(255, 243, 214, 0.22) 0%, transparent 70%);
+      transform: scale(0);
+      opacity: 0;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+    }
+    .liquid-btn:hover::after {
+      transform: scale(2.2);
+      opacity: 1;
+    }
+    .liquid-btn:active {
+      transform: scale(0.97) !important;
+    }
+
+    .tilted-card {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      will-change: transform;
+    }
+    .tilted-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(
+        280px circle at var(--glare-x, 50%) var(--glare-y, 50%),
+        rgba(255, 243, 214, 0.24),
+        transparent 75%
+      );
+      transition: opacity 0.3s ease;
+    }
+    .tilted-card:hover::after {
+      opacity: 1;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.9); opacity: 0.95; }
+      70% { transform: scale(2.1); opacity: 0; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+    .hotspot-pulse::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      border: 2px solid #FFF3D6;
+      animation: pulseRing 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    @keyframes steamRise {
+      0% { transform: translateY(4px) scaleX(0.95); opacity: 0; }
+      35% { opacity: 0.55; }
+      75% { opacity: 0.3; }
+      100% { transform: translateY(-16px) scaleX(1.12); opacity: 0; }
+    }
+    .steam-path-1 { animation: steamRise 3.8s ease-in-out infinite; }
+    .steam-path-2 { animation: steamRise 4.4s ease-in-out 1.1s infinite; }
+    .steam-path-3 { animation: steamRise 3.6s ease-in-out 2.1s infinite; }
+
+    .photo-frame {
+      overflow: hidden;
+      background-color: #1D3530;
+    }
+    .photo-frame img {
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+      will-change: transform;
+    }
+    .photo-frame:hover img {
+      transform: scale(1.045);
+    }
+
+    .faq-answer-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .faq-item.open .faq-answer-wrap {
+      grid-template-rows: 1fr;
+    }
+    .faq-answer-inner {
+      overflow: hidden;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track, .marquee-track-reverse, .border-beam-card::before, .hotspot-pulse::after, .steam-path-1, .steam-path-2, .steam-path-3, .goat-seal-ring {
+        animation: none !important;
+      }
+      .photo-frame img, .tilted-card, .liquid-btn {
+        transition: none !important;
+      }
+    }
+
+    .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+    .font-serif-editorial { font-family: 'Fraunces', serif; }
+  
+    /* Cafey Goat light-mode Anodized Ink: warm plaster, celadon and champagne. */
+    html:not(.dark):not(.pink-mode) {
+      background: #F2EBDD;
+    }
+    html:not(.dark):not(.pink-mode) body {
+      background-color: transparent !important;
+    }
+    /* Preserve the original after-hours appearance when dark mode is selected. */
+    html.dark {
+      background: #0E1614;
+    }
+    html.dark body {
+      background-color: transparent !important;
+    }
+    #cafey-goat-anodized-ink-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: none;
+      z-index: 0;
+      pointer-events: none;
+      background: #F2EBDD;
+    }
+    html:not(.dark):not(.pink-mode) #cafey-goat-anodized-ink-canvas { display: block; }
+    html.dark #cafey-goat-anodized-ink-canvas { background: #0E1614; display: block; }
+    /* Keep every existing site section and fixed control above the background. */
+    body > :not(#cafey-goat-anodized-ink-canvas) { isolation: isolate; }
+    html.dark body :is(h1, h2, h3, h4, p, li, blockquote, figcaption, label, small) {
+      text-shadow: 0 1px 2px rgba(0,0,0,.42), 0 0 8px rgba(14,22,20,.28);
+    }
+
+
+    /* Cafey Goat navigation polish: tactile hover states, active section marker and scroll response. */
+    .cafey-nav {
+      transform: translateY(0) scale(1);
+      transform-origin: top center;
+      transition: transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s ease, border-color .35s ease, background-color .35s ease;
+      will-change: transform;
+    }
+    .cafey-nav.is-scrolled {
+      transform: translateY(-2px) scale(.985);
+      box-shadow: 0 14px 38px rgba(28, 43, 35, .16);
+      border-color: color-mix(in srgb, var(--border-strong) 72%, var(--accent-teal));
+    }
+    .primary-nav-links { padding: 4px; border-radius: 999px; }
+    .nav-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      padding: 9px 10px;
+      border-radius: 999px;
+      color: var(--text-secondary);
+      transition: color .28s ease, background .3s ease, transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease;
+      isolation: isolate;
+    }
+    .nav-link::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+      background: linear-gradient(135deg, rgba(168,185,160,.28), rgba(216,185,139,.2));
+      opacity: 0;
+      transform: scale(.78);
+      transition: opacity .3s ease, transform .38s cubic-bezier(.2,.8,.2,1);
+    }
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      height: 2px;
+      left: 30%; right: 30%; bottom: 4px;
+      border-radius: 99px;
+      background: var(--accent-teal, #285448);
+      opacity: 0;
+      transform: scaleX(.25);
+      transition: opacity .25s ease, transform .35s cubic-bezier(.2,.8,.2,1), left .35s ease, right .35s ease;
+    }
+    .nav-link:hover, .nav-link:focus-visible { color: var(--text-primary); transform: translateY(-2px); outline: none; }
+    .nav-link:hover::before, .nav-link:focus-visible::before, .nav-link.is-active::before { opacity: 1; transform: scale(1); }
+    .nav-link.is-active { color: var(--text-primary); font-weight: 700; box-shadow: inset 0 0 0 1px rgba(40,84,72,.12); }
+    .nav-link.is-active::after { opacity: 1; transform: scaleX(1); left: 28%; right: 28%; }
+    .nav-link:active { transform: translateY(0) scale(.96); }
+    #theme-toggle-btn, #open-tray-btn { transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease, border-color .3s ease, background .3s ease; }
+    #theme-toggle-btn:hover, #open-tray-btn:hover { transform: translateY(-2px); box-shadow: 0 7px 18px rgba(35,75,67,.12); }
+    #theme-toggle-btn:active, #open-tray-btn:active { transform: scale(.96); }
+    .mobile-quick-dock { transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease; animation: dock-arrive .65s cubic-bezier(.2,.8,.2,1) both; }
+    .mobile-quick-dock a { position: relative; overflow: hidden; transition: transform .25s ease, background .25s ease, color .25s ease; }
+    .mobile-quick-dock a:hover { transform: translateY(-3px); }
+    .mobile-quick-dock a:active { transform: scale(.94); }
+    .mobile-quick-dock a.is-active:not(:last-child) { background: rgba(168,185,160,.24); color: var(--text-primary); }
+    .mobile-quick-dock a:last-child { box-shadow: 0 5px 14px rgba(35,75,67,.2); }
+    @keyframes dock-arrive { from { opacity: 0; transform: translateY(22px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @media (prefers-reduced-motion: reduce) {
+      .cafey-nav, .nav-link, .nav-link::before, .nav-link::after, .mobile-quick-dock, .mobile-quick-dock a, #theme-toggle-btn, #open-tray-btn { transition: none !important; animation: none !important; }
+    }
+
+
+
+    /* Global alignment pass: consistent gutters, predictable sizing and responsive navigation. */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-top: 112px; overflow-x: clip; }
+    body { margin: 0; min-width: 320px; overflow-x: clip; }
+    img, video, canvas, svg { max-width: 100%; }
+    img, video { height: auto; }
+    main { width: 100%; min-width: 0; }
+    main > section { min-width: 0; }
+    main :is(.grid, .flex) > * { min-width: 0; }
+    main :is(h1, h2, h3, h4) { text-wrap: balance; }
+    main p { text-wrap: pretty; }
+    main :is(.max-w-7xl, .max-w-6xl) { width: min(100% - 2rem, 80rem); margin-inline: auto; }
+    @media (min-width: 640px) {
+      main :is(.max-w-7xl, .max-w-6xl) { width: min(100% - 3rem, 80rem); }
+    }
+    @media (min-width: 1024px) {
+      main :is(.max-w-7xl, .max-w-6xl) { width: min(100% - 4rem, 80rem); }
+    }
+    main > section:not([aria-label]) { scroll-margin-top: 112px; }
+    .cafey-nav { width: min(calc(100% - 1.5rem), 80rem); min-height: 72px; }
+    .cafey-nav > a { flex: 0 0 auto; }
+    .primary-nav-links { min-width: 0; }
+    .nav-link { padding: 9px clamp(6px, .65vw, 10px); font-size: clamp(11px, .88vw, 13px); }
+    #theme-toggle-btn, #open-tray-btn { white-space: nowrap; min-height: 38px; }
+    .cafey-nav > div:last-child { gap: 6px; }
+    #mobile-quick-dock { padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+    @media (max-width: 1279px) {
+      .cafey-nav { justify-content: space-between; }
+      .cafey-nav > div:last-child { margin-left: auto; }
+      main { padding-top: 6.5rem; }
+    }
+    @media (max-width: 639px) {
+      .cafey-nav { min-height: 62px; padding: 8px 10px; border-radius: 22px; }
+      .cafey-nav > a { gap: 8px; }
+      .cafey-nav > a > div:first-child { width: 36px; height: 36px; }
+      #live-status-text { max-width: 126px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      #theme-toggle-btn, #open-tray-btn { min-height: 36px; padding-inline: 9px; }
+      main { padding-top: 5.8rem; }
+      main > section:not([aria-label]) { scroll-margin-top: 88px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body class="plaster-canvas antialiased selection:bg-[#234B43] selection:text-[#FFF3D6]">
+  <!-- Cafey Goat After-Hours Anodized Ink WebGL background -->
+  <canvas id="cafey-goat-anodized-ink-canvas" aria-hidden="true"></canvas>
+
+  <!-- ==========================================================================
+       MASTER REUSABLE SVG SYMBOL — TRACED FROM CAFEY GOAT REFERENCE EMBLEM
+       ========================================================================== -->
+  <svg width="0" height="0" class="hidden" aria-hidden="true">
+    <defs>
+      <symbol id="cafey-goat-emblem" viewBox="0 0 120 120">
+        <!-- Prancing Goat Silhouette (Upturned Head & Chin Beard, Swept Crescent Horn, Upturned Tail, Raised Foreleg) -->
+        <path
+          fill="currentColor"
+          d="M 88 22
+             C 91 21, 95 22, 97 25
+             C 99 28, 102 31, 103 34
+             C 103 37, 100 39, 96 40
+             C 97 44, 95 48, 92 49
+             C 91 46, 91 43, 91 41
+             C 88 42, 85 45, 83 51
+             C 81 57, 81 64, 83 69
+             C 87 73, 91 77, 92 80
+             C 92 83, 87 89, 82 93
+             C 80 94, 78 92, 79 90
+             C 82 86, 85 82, 85 80
+             C 83 78, 80 76, 78 75
+             C 77 83, 77 92, 78 99
+             C 79 102, 73 102, 72 99
+             C 71 91, 71 82, 70 76
+             C 61 78, 51 78, 43 75
+             C 45 83, 49 91, 52 99
+             C 53 102, 47 103, 45 100
+             C 41 92, 37 83, 35 76
+             C 34 84, 34 92, 35 99
+             C 35 102, 29 102, 29 99
+             C 28 90, 28 80, 29 71
+             C 25 66, 24 58, 26 52
+             C 21 50, 17 45, 17 40
+             C 17 38, 20 38, 22 41
+             C 24 44, 27 46, 30 46
+             C 38 43, 52 43, 64 44
+             C 68 42, 71 39, 73 35
+             C 66 33, 58 37, 56 44
+             C 55 47, 51 46, 51 42
+             C 52 32, 63 26, 76 28
+             C 79 25, 83 22, 88 22 Z"
+        />
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Scroll Reading Progress Hairline -->
+  <div id="scroll-progress-bar" aria-hidden="true"></div>
+
+  <!-- Aceternity Ambient Cursor Spotlight -->
+  <div id="cursor-spotlight" class="pointer-events-none fixed inset-0 z-10 transition-opacity duration-500"></div>
+
+  <!-- Ambient Golden Crema & Botanical Light Motes -->
+  <div aria-hidden="true" class="ambient-mote w-24 h-24 top-[18%] left-[8%]" style="--mote-dur: 11s; --mote-delay: 0s;"></div>
+  <div aria-hidden="true" class="ambient-mote w-32 h-32 top-[52%] right-[6%]" style="--mote-dur: 13s; --mote-delay: 2.2s;"></div>
+  <div aria-hidden="true" class="ambient-mote w-20 h-20 bottom-[22%] left-[18%]" style="--mote-dur: 9.5s; --mote-delay: 4s;"></div>
+        <g transform="translate(45, 50) rotate(-24)">
+          <ellipse cx="0" cy="0" rx="18" ry="11" fill="none" stroke="currentColor" stroke-width="2" />
+          <path d="M-13,0 Q0,-4 13,0" fill="none" stroke="currentColor" stroke-width="1.6" />
+        </g>
+        <g transform="translate(155, 130) rotate(18)">
+          <ellipse cx="0" cy="0" rx="16" ry="10" fill="none" stroke="currentColor" stroke-width="2" />
+          <path d="M-12,0 Q0,4 12,0" fill="none" stroke="currentColor" stroke-width="1.6" />
+        </g>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#bean-relief)" />
+  </svg>
+
+  <!-- ==========================================================================
+       1. FLOATING ARCHITECTURAL PILL NAVBAR
+       ========================================================================== -->
+  <header class="fixed top-4 inset-x-0 z-40 px-3 sm:px-6 pointer-events-none">
+    <nav id="main-navigation" aria-label="Primary Navigation" class="cafey-nav pointer-events-auto max-w-7xl mx-auto rounded-full surface-glass border border-[var(--border-strong)] shadow-lg px-3 sm:px-5 py-2.5 flex items-center justify-between gap-3">
+      <!-- Brand Lockup with Traced Goat Emblem & Bilingual Signage -->
+      <a href="#top" data-scroll-to="#top" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-10 h-10 rounded-full fluted-teal-panel flex items-center justify-center border border-[#D5B588]/40 shadow-inner relative overflow-hidden">
+          <svg id="goat-logo-svg" class="w-7 h-7 text-[#FFF3D6] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6" viewBox="0 0 120 120" aria-hidden="true">
+            <path
+              id="goat-logo-path"
+              fill="none"
+              stroke="#FFF3D6"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M 88 22 C 91 21, 95 22, 97 25 C 99 28, 102 31, 103 34 C 103 37, 100 39, 96 40 C 97 44, 95 48, 92 49 C 91 46, 91 43, 91 41 C 88 42, 85 45, 83 51 C 81 57, 81 64, 83 69 C 87 73, 91 77, 92 80 C 92 83, 87 89, 82 93 C 80 94, 78 92, 79 90 C 82 86, 85 82, 85 80 C 83 78, 80 76, 78 75 C 77 83, 77 92, 78 99 C 79 102, 73 102, 72 99 C 71 91, 71 82, 70 76 C 61 78, 51 78, 43 75 C 45 83, 49 91, 52 99 C 53 102, 47 103, 45 100 C 41 92, 37 83, 35 76 C 34 84, 34 92, 35 99 C 35 102, 29 102, 29 99 C 28 90, 28 80, 29 71 C 25 66, 24 58, 26 52 C 21 50, 17 45, 17 40 C 17 38, 20 38, 22 41 C 24 44, 27 46, 30 46 C 38 43, 52 43, 64 44 C 68 42, 71 39, 73 35 C 66 33, 58 37, 56 44 C 55 47, 51 46, 51 42 C 52 32, 63 26, 76 28 C 79 25, 83 22, 88 22 Z"
+            />
+          </svg>
+        </div>
+        <div class="leading-none">
+          <div class="flex items-center gap-1.5">
+            <span class="font-display font-extrabold tracking-tight text-base sm:text-lg signage-neon-text">cafey Goat</span>
+            <span class="font-kannada text-xs sm:text-sm font-bold text-[var(--accent-teak)]">ಕೆಫೆ ಗೋಟ್</span>
+          </div>
+          <div class="flex items-center gap-1.5 mt-0.5">
+            <span id="live-status-dot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span id="live-status-text" class="font-mono-code text-[10px] sm:text-[11px] text-[var(--text-secondary)]">Checking IST hours...</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Center Section Links -->
+      <div id="primary-nav-links" class="primary-nav-links hidden min-[1280px]:flex items-center gap-0.5 text-[13px] font-medium text-[var(--text-secondary)] flex-1 justify-center min-w-0">
+        <a href="#inside-space" data-scroll-to="#inside-space" class="nav-link" aria-label="The Space">The Space</a>
+        <a href="#signature-plates" data-scroll-to="#signature-plates" class="nav-link">Plates &amp; Pours</a>
+        <a href="#brew-customizer" data-scroll-to="#brew-customizer" class="nav-link">Customizer</a>
+        <a href="#menu-boards" data-scroll-to="#menu-boards" class="nav-link">4-Panel Menu</a>
+        <a href="#seating-zones" data-scroll-to="#seating-zones" class="nav-link">Zones</a>
+        <a href="#lookbook-gallery" data-scroll-to="#lookbook-gallery" class="nav-link">Gallery</a>
+        <a href="#visitor-faq" data-scroll-to="#visitor-faq" class="nav-link">FAQ</a>
+      </div>
+
+      <!-- Right Controls: Theme Toggle, Order Tray & Magnetic Reserve CTA -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <!-- Daylight Plaster vs Nocturnal Signage Toggle -->
+        <button
+          id="theme-toggle-btn"
+          type="button"
+          aria-label="Toggle Daylight Plaster and Nocturnal Signage Dark Mode"
+          class="relative flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-xs font-mono-code font-medium hover:border-[var(--accent-teal)] transition-all cursor-pointer"
+        >
+          <span id="theme-icon" class="text-sm">🌙</span>
+          <span id="theme-label" class="hidden sm:inline">Night Glow</span>
+        </button>
+
+        <!-- WhatsApp Pre-Order Tray Trigger -->
+        <button
+          id="open-tray-btn"
+          type="button"
+          aria-label="Open Table Order Tray"
+          class="relative flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-xs font-mono-code font-medium hover:border-[var(--accent-teal)] transition-all cursor-pointer"
+        >
+          <span>Tray</span>
+          <span id="tray-count-badge" class="px-1.5 py-0.2 rounded-full bg-[#234B43] text-[#FFF3D6] text-[10px] font-bold">0</span>
+        </button>
+
+        <!-- Magnetic Reserve CTA -->
+        <a
+          href="#visit-reserve"
+          data-scroll-to="#visit-reserve"
+          class="magnetic-btn liquid-btn hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#234B43] hover:bg-[#1A3A34] text-[#FAF7F2] text-xs sm:text-sm font-semibold shadow-md"
+        >
+          <span>Reserve a Corner</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Bottom Floating Quick-Action Dock (< 768px) -->
+  <div id="mobile-quick-dock" class="mobile-quick-dock min-[1280px]:hidden fixed bottom-3 inset-x-3 z-40 rounded-2xl surface-glass border border-[var(--border-strong)] shadow-2xl px-2 py-2 grid grid-cols-4 gap-1 text-center">
+    <a href="tel:+919019596754" class="flex flex-col items-center justify-center py-1.5 rounded-xl hover:bg-[#234B43]/10 text-[11px] font-medium">
+      <span class="text-sm">📞</span>
+      <span>Call</span>
+    </a>
+    <a href="https://maps.app.goo.gl/h7PQkc6VV8g8twqb7" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center py-1.5 rounded-xl hover:bg-[#234B43]/10 text-[11px] font-medium">
+      <span class="text-sm">📍</span>
+      <span>Maps</span>
+    </a>
+    <a href="#menu-boards" data-scroll-to="#menu-boards" class="flex flex-col items-center justify-center py-1.5 rounded-xl hover:bg-[#234B43]/10 text-[11px] font-medium">
+      <span class="text-sm">📋</span>
+      <span>Menu</span>
+    </a>
+    <a href="#visit-reserve" data-scroll-to="#visit-reserve" class="flex flex-col items-center justify-center py-1.5 rounded-xl bg-[#234B43] text-[#FFF3D6] text-[11px] font-semibold">
+      <span class="text-sm">🪑</span>
+      <span>Reserve</span>
+    </a>
+  </div>
+
+  <main id="top" class="relative z-20 pt-24 sm:pt-28">
+
+    <!-- ==========================================================================
+         2. ASYMMETRIC SPLIT-SCREEN ARCHITECTURAL HERO (62% / 38% INVERTED SPLIT)
+         ========================================================================== -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-16 sm:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+
+        <!-- Left 62% Editorial Typography & Action Canvas (7 cols) -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- Bilingual Location Eyebrow -->
+          <div class="hero-stagger inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] shadow-xs">
+            <svg class="w-4 h-4 cafey-goat-emblem-wrap shrink-0" viewBox="0 0 120 120" aria-hidden="true">
+              <use href="#cafey-goat-emblem" />
+            </svg>
+            <span class="font-kannada font-bold text-xs sm:text-sm text-[var(--accent-teak)]">ಕೆಫೆ ಗೋಟ್</span>
+            <span class="text-[var(--text-secondary)]">•</span>
+            <span class="font-mono-code text-[11px] sm:text-xs uppercase tracking-wider text-[var(--text-secondary)]">Dollars Colony, R.M.V. 2nd Stage · Bengaluru</span>
+          </div>
+
+          <!-- Staggered Display Headline -->
+          <h1 class="font-display font-extrabold tracking-tight leading-[0.98] text-[clamp(2.75rem,6.5vw,5.4rem)]">
+            <span class="block overflow-hidden pb-1">
+              <span class="hero-title-line block signage-neon-text">cafey Goat</span>
+            </span>
+            <span class="block overflow-hidden pb-1">
+              <span class="hero-title-line block font-serif-editorial italic font-normal text-[clamp(1.85rem,4.2vw,3.4rem)] text-[var(--accent-teak)] mt-1">
+                Warm plaster, fluted teal &amp; unhurried pours.
+              </span>
+            </span>
+          </h1>
+
+          <p class="hero-stagger max-w-xl text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">
+            Tucked along <strong class="text-[var(--text-primary)] font-semibold">1st Main Rd near Bank of Baroda</strong>, Dollars Colony—step past lush potted greens into hand-troweled cream walls, woven cane chairs, rosetta lattes, and rib-sticking bistro plates.
+          </p>
+
+          <!-- Primary Action Cluster -->
+          <div class="hero-stagger flex flex-wrap items-center gap-3 pt-1">
+            <a href="#menu-boards" data-scroll-to="#menu-boards" class="magnetic-btn liquid-btn inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#234B43] hover:bg-[#1A3A34] text-[#FAF7F2] font-semibold text-sm sm:text-base shadow-lg">
+              <span>Explore 4-Panel Menu</span>
+              <span aria-hidden="true">→</span>
+            </a>
+
+            <a href="#visit-reserve" data-scroll-to="#visit-reserve" class="magnetic-btn liquid-btn inline-flex items-center gap-2 px-5 py-3.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] hover:border-[var(--accent-teal)] font-semibold text-sm sm:text-base">
+              <span>Book a Rattan Corner</span>
+            </a>
+
+            <a href="https://maps.app.goo.gl/h7PQkc6VV8g8twqb7" target="_blank" rel="noopener noreferrer" class="liquid-btn inline-flex items-center gap-1.5 px-4 py-3.5 rounded-full text-sm font-mono-code font-medium text-[var(--accent-teak)] hover:underline">
+              <span>📍 Directions</span>
+            </a>
+          </div>
+
+          <!-- Verified Trust Metrics Strip -->
+          <div class="hero-stagger pt-4 grid grid-cols-3 gap-3 sm:gap-6 max-w-lg border-t border-[var(--border-subtle)]">
+            <div>
+              <div class="font-display font-extrabold text-xl sm:text-2xl text-[var(--text-primary)]">
+                <span class="num-ticker" data-target="4.8" data-decimals="1">4.8</span>★
+              </div>
+              <p class="text-xs text-[var(--text-secondary)]">Google Rating</p>
+            </div>
+            <div>
+              <div class="font-display font-extrabold text-xl sm:text-2xl text-[var(--text-primary)]">
+                <span class="num-ticker" data-target="553" data-decimals="0">553</span>+
+              </div>
+              <p class="text-xs text-[var(--text-secondary)]">Bengaluru Reviews</p>
+            </div>
+            <div>
+              <div class="font-display font-extrabold text-xl sm:text-2xl text-[var(--text-primary)]">
+                ₹<span class="num-ticker" data-target="800" data-decimals="0">800</span>
+              </div>
+              <p class="text-xs text-[var(--text-secondary)]">Average for Two</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 38% Layered Architectural Collage (5 cols) -->
+        <div class="lg:col-span-5 relative pb-12 sm:pb-14">
+          <!-- Main Night Storefront Frame with Magic UI BorderBeam -->
+          <div id="hero-exterior-parallax" class="border-beam-card photo-frame rounded-[2rem] aspect-[4/4.4] shadow-2xl border border-[var(--border-strong)] relative">
+            <img
+              src="Screenshot 2026-12-16 141416.jpg"
+              alt="Cafey Goat exterior facade at night in Dollars Colony with glowing cafey Goat and ಕೆಫೆ ಗೋಟ್ goat silhouette sign"
+              class="w-full h-full object-cover"
+              onerror="this.style.opacity='0.2'"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0E1614]/80 via-transparent to-transparent"></div>
+            <div class="absolute top-4 right-4 px-3 py-1 rounded-full bg-[#0E1614]/75 backdrop-blur-md border border-[#FFF3D6]/30 text-[#FFF3D6] font-mono-code text-[11px]">
+              1st Main Rd · Facade
+            </div>
+            <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between text-[#FAF7F2]">
+              <div>
+                <p class="font-kannada text-xs text-[#FFF3D6]">ಕೆಫೆ ಗೋಟ್ · ಡಾಲರ್ಸ್ ಕಾಲೋನಿ</p>
+                <p class="font-display font-bold text-sm sm:text-base">Glowing Storefront &amp; Garden Entry</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rotating Circular Brand Seal Badge Overlapping Top-Left -->
+          <div aria-hidden="true" class="hidden sm:flex items-center justify-center w-24 h-24 rounded-full surface-glass border border-[var(--border-strong)] shadow-xl absolute -top-6 -left-6 z-20 pointer-events-none">
+            <svg class="w-20 h-20 goat-seal-ring text-[var(--accent-teak)]" viewBox="0 0 100 100">
+              <defs>
+                <path id="sealCirclePath" d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" />
+              </defs>
+              <text font-size="8.2" font-family="JetBrains Mono, monospace" font-weight="600" fill="currentColor" letter-spacing="1.8">
+                <textPath href="#sealCirclePath">CAFEY GOAT • DOLLARS COLONY • </textPath>
+              </text>
+            </svg>
+            <svg class="w-9 h-9 cafey-goat-emblem-wrap absolute" viewBox="0 0 120 120">
+              <use href="#cafey-goat-emblem" />
+            </svg>
+          </div>
+
+          <!-- Offset Overlapping Tilted Portrait Card with Cycling Featured Cafe Photos & Rising Aroma Steam -->
+          <div id="hero-latte-float" class="tilted-card w-48 sm:w-56 rounded-2xl overflow-visible shadow-2xl border-2 border-[#FAF7F2] dark:border-[#FFF3D6]/30 bg-[var(--bg-elevated)] absolute -bottom-3 -left-2 sm:-left-8 z-20 cursor-pointer" onclick="cycleHeroFloatCard()">
+            <svg class="w-16 h-10 absolute -top-8 left-1/2 -translate-x-1/2 text-[#FFF3D6] pointer-events-none drop-shadow" viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path class="steam-path-1" d="M22 34 C19 26, 25 20, 22 10" />
+              <path class="steam-path-2" d="M32 36 C29 27, 35 19, 32 8" />
+              <path class="steam-path-3" d="M42 34 C39 26, 45 20, 42 11" />
+            </svg>
+
+            <div class="photo-frame aspect-[4/3.5] rounded-t-[14px] relative">
+              <img
+                id="hero-float-img"
+                src="Screenshot 2026-12-16 141429.jpg"
+                alt="Signature House Latte with heart rosetta art in branded cafey Goat ceramic mug"
+                class="w-full h-full object-cover transition-opacity duration-300"
+                onerror="this.style.opacity='0.2'"
+              />
+              <div id="hero-float-dots" class="absolute bottom-2 left-2.5 flex items-center gap-1.5 z-10 px-2 py-1 rounded-full bg-[#0E1614]/65 backdrop-blur-sm">
+                <span class="w-3 h-1.5 rounded-full bg-[#FFF3D6] transition-all"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#FFF3D6]/45 transition-all"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#FFF3D6]/45 transition-all"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#FFF3D6]/45 transition-all"></span>
+              </div>
+            </div>
+            <div class="p-3 bg-[var(--bg-elevated)] rounded-b-[14px]">
+              <div class="flex items-center justify-between gap-1">
+                <span id="hero-float-title" class="font-display font-bold text-xs sm:text-sm truncate">House Rosetta Latte</span>
+                <span id="hero-float-price" class="font-mono-code text-xs text-[var(--accent-teak)] font-semibold shrink-0">₹190</span>
+              </div>
+              <div class="flex items-center justify-between mt-1">
+                <p id="hero-float-sub" class="text-[11px] text-[var(--text-secondary)] truncate">Branded stoneware</p>
+                <button type="button" onclick="event.stopPropagation(); openHeroFloatDishModal();" class="text-[10px] font-mono-code font-semibold text-[var(--accent-teal)] dark:text-[#FFF3D6] underline cursor-pointer shrink-0">
+                  Inspect
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         3. DUAL-TRACK VELOCITY-REACTIVE KINETIC MARQUEE
+         ========================================================================== -->
+    <section aria-label="Cafe Highlights Ticker" class="marquee-container my-14 sm:my-20 py-4 fluted-teal-panel text-[#FAF7F2] border-y border-[#D5B588]/30 overflow-hidden select-none">
+      <div class="marquee-skew-shell">
+        <div class="marquee-track flex items-center gap-8 text-sm sm:text-base font-display font-bold tracking-wide uppercase py-1.5">
+          <span>Specialty Espresso</span><span class="text-[#D5B588]">✦</span>
+          <span>Rosetta Lattes</span><span class="text-[#D5B588]">✦</span>
+          <span>V60 Manual Pour-Over</span><span class="text-[#D5B588]">✦</span>
+          <span>Belgian Dusted Hot Chocolate</span><span class="text-[#D5B588]">✦</span>
+          <span>Knife-Pierced Gourmet Burgers</span><span class="text-[#D5B588]">✦</span>
+          <span>Glazed Herb Wings</span><span class="text-[#D5B588]">✦</span>
+          <span>Ribbed Celadon Stoneware</span><span class="text-[#D5B588]">✦</span>
+          <span>Specialty Espresso</span><span class="text-[#D5B588]">✦</span>
+          <span>Rosetta Lattes</span><span class="text-[#D5B588]">✦</span>
+          <span>V60 Manual Pour-Over</span><span class="text-[#D5B588]">✦</span>
+          <span>Belgian Dusted Hot Chocolate</span><span class="text-[#D5B588]">✦</span>
+          <span>Knife-Pierced Gourmet Burgers</span><span class="text-[#D5B588]">✦</span>
+          <span>Glazed Herb Wings</span><span class="text-[#D5B588]">✦</span>
+          <span>Ribbed Celadon Stoneware</span><span class="text-[#D5B588]">✦</span>
+        </div>
+
+        <div class="marquee-track-reverse flex items-center gap-8 text-xs sm:text-sm font-mono-code text-[#FFF3D6]/85 py-1.5">
+          <span>DOLLARS COLONY · 1ST MAIN RD</span><span>•</span>
+          <span class="font-kannada">ಕೆಫೆ ಗೋಟ್ · ಬೆಂಗಳೂರು</span><span>•</span>
+          <span>OPEN MON–SAT TILL 11:00 PM</span><span>•</span>
+          <span>SUNDAY TILL 10:30 PM</span><span>•</span>
+          <span>4.8★ RATED BY 553+ GUESTS</span><span>•</span>
+          <span>@CAFEYGOAT</span><span>•</span>
+          <span>NEAR BANK OF BARODA, AGS LAYOUT</span><span>•</span>
+          <span>DOLLARS COLONY · 1ST MAIN RD</span><span>•</span>
+          <span class="font-kannada">ಕೆಫೆ ಗೋಟ್ · ಬೆಂಗಳೂರು</span><span>•</span>
+          <span>OPEN MON–SAT TILL 11:00 PM</span><span>•</span>
+          <span>SUNDAY TILL 10:30 PM</span><span>•</span>
+          <span>4.8★ RATED BY 553+ GUESTS</span><span>•</span>
+          <span>@CAFEYGOAT</span><span>•</span>
+          <span>NEAR BANK OF BARODA, AGS LAYOUT</span><span>•</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         3B. 3D CURVED CYLINDRICAL TILTED GRID HERO — "EVERY FRAME OF CAFEY GOAT"
+         ========================================================================== -->
+    <section aria-label="Curved 3D Cafe Reel" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 my-10 sm:my-14">
+      <div id="tilted-cylinder-hero" class="w-full rounded-[2.25rem] border border-[var(--border-strong)] surface-marble shadow-2xl">
+        <style id="tgh-dynamic-css"></style>
+
+        <!-- 3D Cylindrical Perspective Stage -->
+        <div
+          id="tgh-stage"
+          aria-hidden="true"
+          class="tgh-stage-3d pointer-events-none absolute inset-0"
+        ></div>
+
+        <!-- Edge Fade Overlays -->
+        <div aria-hidden="true" class="tgh-edge-fade-left pointer-events-none absolute inset-y-0 left-0 w-14 sm:w-28 z-[5]"></div>
+        <div aria-hidden="true" class="tgh-edge-fade-right pointer-events-none absolute inset-y-0 right-0 w-14 sm:w-28 z-[5]"></div>
+
+        <!-- Overlay Header & Interactive Cylinder Controls -->
+        <div class="relative z-10 flex h-full flex-col justify-between p-5 sm:p-8 lg:p-10 pointer-events-none">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div class="space-y-1.5 max-w-xl">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full surface-glass border border-[var(--border-strong)] text-[11px] font-mono-code uppercase tracking-wider text-[var(--accent-teak)]">
+                <svg class="w-3.5 h-3.5 cafey-goat-emblem-wrap" viewBox="0 0 120 120" aria-hidden="true">
+                  <use href="#cafey-goat-emblem" />
+                </svg>
+                <span>Continuous 3D Reel · All 10 Authentic Frames</span>
+              </div>
+              <h2 class="font-display font-extrabold text-2xl sm:text-4xl lg:text-[2.65rem] tracking-tight leading-[1.06] signage-neon-text">
+                Every frame of cafey Goat, brought into focus.
+              </h2>
+            </div>
+
+            <div class="pointer-events-auto flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                id="tgh-speed-toggle"
+                onclick="toggleCylinderSpeed()"
+                class="liquid-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full surface-glass border border-[var(--border-strong)] hover:border-[var(--accent-teal)] text-xs font-mono-code font-semibold shadow-sm cursor-pointer"
+              >
+                <span>Flow:</span>
+                <span id="tgh-speed-label" class="text-[var(--accent-teak)]">Smooth Glide</span>
+              </button>
+
+              <button
+                type="button"
+                id="tgh-curve-toggle"
+                onclick="toggleCylinderCurve()"
+                class="liquid-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full surface-glass border border-[var(--border-strong)] hover:border-[var(--accent-teal)] text-xs font-mono-code font-semibold shadow-sm cursor-pointer"
+              >
+                <span>Curve:</span>
+                <span id="tgh-curve-label" class="text-[var(--accent-teak)]">Deep 80°</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <p class="max-w-md text-xs sm:text-sm text-[var(--text-secondary)] surface-glass px-4 py-2.5 rounded-2xl border border-[var(--border-subtle)]">
+              Storefront glow, fluted forest-teal bar, rosetta lattes &amp; celadon stoneware curve in from the right edge, flatten in the center, and fade round the cylinder.
+            </p>
+            <a href="#lookbook-gallery" data-scroll-to="#lookbook-gallery" class="pointer-events-auto liquid-btn self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#234B43] hover:bg-[#1B3B34] text-[#FAF7F2] text-xs font-semibold shadow-md">
+              <span>Inspect All 10 Frames</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         4. "INSIDE THE SPACE" INTERACTIVE ARCHITECTURAL & MATERIAL STORYBOARD
+         ========================================================================== -->
+    <section id="inside-space" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-22">
+      <div class="section-reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div class="max-w-2xl space-y-2">
+          <span class="font-mono-code text-xs uppercase tracking-widest text-[var(--accent-teak)]">01 / The Physical Atmosphere</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight signage-neon-text">
+            Step Inside Dollars Colony’s Cozy Sanctuary.
+          </h2>
+          <p class="text-sm sm:text-base text-[var(--text-secondary)]">
+            Tap the glowing architectural pins across our actual cafe floor to inspect the fluted forest-teal espresso bar, hand-sculpted goat wall relief, 3D coffee-bean plaster details, and woven cane chairs.
+          </p>
+        </div>
+
+        <!-- Interactive Atmosphere Switcher -->
+        <div class="inline-flex items-center p-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] self-start">
+          <button type="button" onclick="setAtmosphereMode('light')" id="atmos-day-btn" class="px-4 py-1.5 rounded-full text-xs font-mono-code font-semibold bg-[#234B43] text-[#FAF7F2] transition-all cursor-pointer">
+            ☀️ Daylight Plaster
+          </button>
+          <button type="button" onclick="setAtmosphereMode('dark')" id="atmos-night-btn" class="px-4 py-1.5 rounded-full text-xs font-mono-code font-semibold text-[var(--text-secondary)] transition-all cursor-pointer">
+            ✨ After-Hours Glow
+          </button>
+        </div>
+      </div>
+
+      <!-- Asymmetric 12-Column Editorial Bento Mosaic -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+        <!-- Left 7 Columns: Wide Interior Panorama with Interactive Hotspot Pins -->
+        <div class="section-reveal lg:col-span-7 relative rounded-[2rem] overflow-hidden border border-[var(--border-strong)] shadow-xl bg-[#182420] min-h-[380px] sm:min-h-[480px] group">
+          <img
+            src="Screenshot 2026-12-16 141455.jpg"
+            alt="Cafey Goat interior featuring fluted forest-teal espresso bar, dual-goat wall relief, 3D coffee bean plaster accents, and rattan chairs"
+            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+            loading="lazy"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0E1614]/85 via-[#0E1614]/15 to-transparent"></div>
+
+          <!-- Hotspot 1: Dual-Goat Wall Relief -->
+          <button
+            type="button"
+            onclick="selectHotspot(0)"
+            aria-label="Inspect Sculpted Dual-Goat Wall Relief"
+            style="top: 34%; left: 16%;"
+            class="hotspot-pulse absolute w-8 h-8 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#234B43] border-2 border-[#FFF3D6] text-[#FFF3D6] font-mono-code text-xs font-bold flex items-center justify-center shadow-lg cursor-pointer z-20"
+          >1</button>
+
+          <!-- Hotspot 2: 3D Coffee-Bean Plaster Reliefs -->
+          <button
+            type="button"
+            onclick="selectHotspot(1)"
+            aria-label="Inspect 3D Coffee-Bean Plaster Reliefs"
+            style="top: 60%; left: 26%;"
+            class="hotspot-pulse absolute w-8 h-8 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#234B43] border-2 border-[#FFF3D6] text-[#FFF3D6] font-mono-code text-xs font-bold flex items-center justify-center shadow-lg cursor-pointer z-20"
+          >2</button>
+
+          <!-- Hotspot 3: Fluted Forest-Teal Espresso Bar -->
+          <button
+            type="button"
+            onclick="selectHotspot(2)"
+            aria-label="Inspect Fluted Forest-Teal Espresso Bar"
+            style="top: 66%; left: 62%;"
+            class="hotspot-pulse absolute w-8 h-8 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#234B43] border-2 border-[#FFF3D6] text-[#FFF3D6] font-mono-code text-xs font-bold flex items-center justify-center shadow-lg cursor-pointer z-20"
+          >3</button>
+
+          <!-- Hotspot 4: Walnut & Woven Rattan Seating -->
+          <button
+            type="button"
+            onclick="selectHotspot(3)"
+            aria-label="Inspect Walnut and Woven Cane Seating"
+            style="top: 78%; left: 37%;"
+            class="hotspot-pulse absolute w-8 h-8 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#234B43] border-2 border-[#FFF3D6] text-[#FFF3D6] font-mono-code text-xs font-bold flex items-center justify-center shadow-lg cursor-pointer z-20"
+          >4</button>
+
+          <!-- Active Hotspot Inspector Card -->
+          <div id="hotspot-readout" class="absolute bottom-4 left-4 right-4 sm:right-auto sm:max-w-md rounded-2xl bg-[#0E1614]/88 backdrop-blur-md border border-[#FFF3D6]/25 p-4 text-[#FAF7F2] z-20">
+            <div class="flex items-center justify-between gap-2">
+              <span id="hotspot-tag" class="font-mono-code text-[11px] uppercase tracking-wider text-[#E2C69B]">Pin 01 · Sculptural Wall Art</span>
+              <span class="font-mono-code text-[10px] text-[#FFF3D6]/60">Tap pins 1–4</span>
+            </div>
+            <h3 id="hotspot-title" class="font-display font-bold text-base sm:text-lg text-[#FFF3D6] mt-0.5">Hand-Sculpted Dual-Goat Wall Relief</h3>
+            <p id="hotspot-desc" class="text-xs sm:text-sm text-[#FAF7F2]/80 mt-1 leading-relaxed">
+              Mounted across our warm cream plaster wall, the architectural tone-on-tone goat silhouette honors our namesake with bespoke gallery warmth.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right 5 Columns: Stacked Architectural Detail Duo -->
+        <div class="section-reveal lg:col-span-5 flex flex-col gap-6">
+          <!-- Top Card: Teak Slatted Wall & 4 Illuminated Menu Boards -->
+          <div class="photo-frame relative rounded-[2rem] border border-[var(--border-strong)] shadow-lg flex-1 min-h-[220px] group cursor-pointer" onclick="openLightbox('Screenshot 2026-12-16 141540.jpg', 'Vertical Teak Wall & 4 Framed Menu Boards', 'Behind the stainless espresso machine and pastry showcase sit our four signature framed menu boards flanked by warm vertical teak slats.')">
+            <img
+              src="Screenshot 2026-12-16 141540.jpg"
+              alt="Espresso bar, vertical teak slatted feature wall, and four framed wall menu boards at Cafey Goat"
+              class="w-full h-full object-cover"
+              loading="lazy"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0E1614]/85 via-transparent to-transparent"></div>
+            <div class="absolute bottom-4 left-5 right-5 text-[#FAF7F2]">
+              <span class="font-mono-code text-[10px] uppercase tracking-wider text-[#E2C69B]">Teak Slats &amp; Espresso Bar</span>
+              <h3 class="font-display font-bold text-lg">Four Framed Menu Boards &amp; Bakery Case</h3>
+            </div>
+          </div>
+
+          <!-- Bottom Card: V60 Pour-Over Station & Rattan Seating -->
+          <div class="photo-frame relative rounded-[2rem] border border-[var(--border-strong)] shadow-lg flex-1 min-h-[220px] group cursor-pointer" onclick="openLightbox('Screenshot 2026-12-16 141513.jpg', 'V60 Pour-Over Shelf & Cane-Back Corners', 'Manual V60 glass servers on timber shelving beside mid-century walnut and woven cane chairs.')">
+            <img
+              src="Screenshot 2026-12-16 141513.jpg"
+              alt="V60 pour-over coffee dripper on timber shelf and cane-back seating at Cafey Goat"
+              class="w-full h-full object-cover"
+              loading="lazy"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0E1614]/85 via-transparent to-transparent"></div>
+            <div class="absolute bottom-4 left-5 right-5 text-[#FAF7F2]">
+              <span class="font-mono-code text-[10px] uppercase tracking-wider text-[#E2C69B]">Manual Brew &amp; Rattan Nook</span>
+              <h3 class="font-display font-bold text-lg">V60 Pour-Over Shelf &amp; Cane Chairs</h3>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         5. SIGNATURE PLATES & POURS (STAGGERED EDITORIAL SHOWCASE + INSPECTOR)
+         ========================================================================== -->
+    <section id="signature-plates" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-22">
+      <div class="section-reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <div class="space-y-2 max-w-2xl">
+          <span class="font-mono-code text-xs uppercase tracking-widest text-[var(--accent-teak)]">02 / Plated on Celadon &amp; Marble</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight signage-neon-text">
+            Crafted for the Table.
+          </h2>
+        </div>
+        <p class="text-sm text-[var(--text-secondary)] max-w-md">
+          Served on signature sage-celadon stoneware plates and branded cream mugs—click any plate to inspect tasting notes or add to your WhatsApp pre-order tray.
+        </p>
+      </div>
+
+      <!-- Staggered Asymmetric 3-Column Editorial Grid -->
+      <div id="signature-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 items-start">
+        <!-- Populated cleanly via JS from SIGNATURE_DISHES -->
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         5B. INTERACTIVE 3-STEP "CRAFT YOUR BREW & PLATE PAIRING" CUSTOMIZER
+         ========================================================================== -->
+    <section id="brew-customizer" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-18">
+      <div class="section-reveal rounded-[2.25rem] surface-marble border border-[var(--border-strong)] shadow-xl p-6 sm:p-10 relative overflow-hidden">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div class="space-y-1.5">
+            <span class="font-mono-code text-xs uppercase tracking-widest text-[var(--accent-teak)]">Interactive Pairing Studio</span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-4xl tracking-tight signage-neon-text">
+              Craft Your Brew &amp; Plate Pairing.
+            </h2>
+          </div>
+          <p class="text-xs sm:text-sm text-[var(--text-secondary)] max-w-md">
+            Build a custom coffee-and-bistro combo in three taps and send it straight to your WhatsApp table tray.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Left 7 Cols: 3 Interactive Steps -->
+          <div class="lg:col-span-7 space-y-6">
+            <!-- Step 1 -->
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="font-mono-code text-xs font-semibold uppercase tracking-wider text-[var(--accent-teak)]">Step 01 · Choose Your Base Brew</span>
+                <span id="customizer-step1-tag" class="font-mono-code text-[11px] text-[var(--text-secondary)]">Signature House Latte</span>
+              </div>
+              <div id="customizer-brew-options" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="space-y-2.5">
+              <span class="font-mono-code text-xs font-semibold uppercase tracking-wider text-[var(--accent-teak)] block">Step 02 · Customize Pour &amp; Milk</span>
+              <div id="customizer-mod-options" class="flex flex-wrap gap-2">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="font-mono-code text-xs font-semibold uppercase tracking-wider text-[var(--accent-teak)]">Step 03 · Pair with a Celadon Plate</span>
+                <span id="customizer-step3-tag" class="font-mono-code text-[11px] text-[var(--text-secondary)]">Knife-Pierced Gourmet Burger</span>
+              </div>
+              <div id="customizer-plate-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 5 Cols: Live Dual-Photo Pairing Preview Card -->
+          <div class="lg:col-span-5">
+            <div class="border-beam-card rounded-[1.75rem] bg-[var(--bg-primary)] border border-[var(--border-strong)] p-5 shadow-lg space-y-4">
+              <div class="flex items-center justify-between text-xs font-mono-code text-[var(--text-secondary)]">
+                <span>YOUR CUSTOM TABLE DUO</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-[#234B43] text-[#FFF3D6]">Dollars Colony Special</span>
+              </div>
+
+              <!-- Overlapping Dual Photo Preview -->
+              <div class="grid grid-cols-2 gap-3">
+                <div class="photo-frame rounded-2xl aspect-[4/3.6] border border-[var(--border-subtle)] relative">
+                  <img id="customizer-brew-img" src="Screenshot 2026-12-16 141429.jpg" alt="Selected Cafe Brew" class="w-full h-full object-cover" />
+                  <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded-md bg-[#0E1614]/75 text-[#FFF3D6] font-mono-code text-[10px]">THE POUR</span>
+                </div>
+                <div class="photo-frame rounded-2xl aspect-[4/3.6] border border-[var(--border-subtle)] relative">
+                  <img id="customizer-plate-img" src="Screenshot 2026-12-16 141639.jpg" alt="Selected Cafe Plate" class="w-full h-full object-cover" />
+                  <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded-md bg-[#0E1614]/75 text-[#FFF3D6] font-mono-code text-[10px]">THE PLATE</span>
+                </div>
+              </div>
+
+              <div class="space-y-1.5 pt-1">
+                <h3 id="customizer-combo-title" class="font-display font-bold text-lg sm:text-xl leading-snug">
+                  Signature House Latte + Knife-Pierced Gourmet Burger
+                </h3>
+                <p id="customizer-combo-note" class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+                  Regular Whole Milk · Silky heart-rosetta espresso paired with our steak-knife gourmet burger &amp; house potato chips.
+                </p>
+              </div>
+
+              <div class="flex items-center justify-between pt-3 border-t border-[var(--border-subtle)]">
+                <div>
+                  <span class="text-[11px] font-mono-code uppercase text-[var(--text-secondary)] block">Combo Total</span>
+                  <span id="customizer-combo-price" class="font-display font-extrabold text-2xl text-[var(--text-primary)]">₹450</span>
+                </div>
+
+                <button
+                  type="button"
+                  onclick="addCustomPairingToTray()"
+                  class="magnetic-btn liquid-btn inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#234B43] hover:bg-[#1A3A34] text-[#FAF7F2] text-xs sm:text-sm font-semibold shadow-md cursor-pointer"
+                >
+                  <span>+ Add Duo to Tray</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         6. INTERACTIVE 4-PANEL WALL MENU BOARD EXPERIENCE
+         ========================================================================== -->
+    <section id="menu-boards" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-22">
+      <div class="section-reveal rounded-[2.25rem] surface-marble border border-[var(--border-strong)] shadow-2xl p-6 sm:p-10 lg:p-12">
+
+        <!-- Header + Kokonut Action Search & Dietary Filter -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[var(--border-subtle)]">
+          <div class="space-y-2">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#234B43]/10 dark:bg-[#FFF3D6]/10 text-[var(--accent-teal)] dark:text-[#FFF3D6] font-mono-code text-xs">
+              <svg class="w-3.5 h-3.5 cafey-goat-emblem-wrap" viewBox="0 0 120 120" aria-hidden="true">
+                <use href="#cafey-goat-emblem" />
+              </svg>
+              <span>03 / Inspired by Our 4 Counter Wall Boards</span>
+            </div>
+            <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight signage-neon-text">
+              The Wall Menu Boards.
+            </h2>
+            <p class="text-sm text-[var(--text-secondary)] max-w-xl">
+              Search dishes, filter by Veg / Non-Veg, or tap <strong class="text-[var(--text-primary)]">+ Add</strong> to build a pre-order list and send directly to Cafey Goat on WhatsApp.
+            </p>
+          </div>
+
+          <!-- Search & Filter Controls -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <div class="relative">
+              <input
+                id="menu-search-input"
+                type="search"
+                placeholder="Search latte, wings, burger... (⌘K)"
+                aria-label="Search menu items"
+                class="w-full sm:w-64 pl-9 pr-4 py-2.5 rounded-full bg-[var(--bg-primary)] border border-[var(--border-strong)] text-sm focus:outline-none focus:border-[#234B43] dark:focus:border-[#FFF3D6]"
+              />
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs text-[var(--text-secondary)]">🔍</span>
+            </div>
+
+            <div class="inline-flex p-1 rounded-full bg-[var(--bg-primary)] border border-[var(--border-strong)] text-xs font-mono-code">
+              <button type="button" data-diet="all" class="diet-filter-btn px-3 py-1.5 rounded-full bg-[#234B43] text-[#FAF7F2] font-semibold cursor-pointer">All</button>
+              <button type="button" data-diet="veg" class="diet-filter-btn px-3 py-1.5 rounded-full text-[var(--text-secondary)] cursor-pointer">● Veg</button>
+              <button type="button" data-diet="nonveg" class="diet-filter-btn px-3 py-1.5 rounded-full text-[var(--text-secondary)] cursor-pointer">▲ Non-Veg</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Craving Mood Bar + Live V60 Pour Visualizer -->
+        <div class="mt-6 p-4 sm:p-5 rounded-3xl bg-[var(--bg-primary)] border border-[var(--border-strong)] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-mono-code text-[11px] uppercase tracking-wider text-[var(--accent-teak)] mr-1">Craving Mood:</span>
+            <button type="button" data-mood="all" class="mood-pill-btn liquid-btn px-3.5 py-1.5 rounded-full bg-[#234B43] text-[#FAF7F2] text-xs font-semibold cursor-pointer">✦ All Boards</button>
+            <button type="button" data-mood="espresso" class="mood-pill-btn liquid-btn px-3.5 py-1.5 rounded-full border border-[var(--border-strong)] text-xs font-medium cursor-pointer">☕ Espresso &amp; V60</button>
+            <button type="button" data-mood="velvet" class="mood-pill-btn liquid-btn px-3.5 py-1.5 rounded-full border border-[var(--border-strong)] text-xs font-medium cursor-pointer">🍫 Sweet &amp; Velvety</button>
+            <button type="button" data-mood="hearty" class="mood-pill-btn liquid-btn px-3.5 py-1.5 rounded-full border border-[var(--border-strong)] text-xs font-medium cursor-pointer">🍔 Burgers &amp; Panini</button>
+            <button type="button" data-mood="crunch" class="mood-pill-btn liquid-btn px-3.5 py-1.5 rounded-full border border-[var(--border-strong)] text-xs font-medium cursor-pointer">🍗 Wings &amp; Fries</button>
+          </div>
+
+          <!-- Animated SVG V60 Extraction Gauge -->
+          <div class="flex items-center gap-3 px-4 py-2 rounded-2xl surface-marble border border-[var(--border-subtle)] shrink-0">
+            <svg class="w-9 h-9 text-[var(--accent-teak)] shrink-0" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M8 8 L32 8 L24 22 L16 22 Z" stroke-linejoin="round" />
+              <path d="M31 11 C35 11, 35 17, 29 17" />
+              <circle class="v60-drop" cx="20" cy="24" r="1.8" fill="currentColor" stroke="none" />
+              <rect x="13" y="33" width="14" height="4" rx="2" />
+            </svg>
+            <div class="leading-tight">
+              <span id="mood-readout-title" class="font-display font-bold text-xs sm:text-sm block">Full 16-Item Cafe Menu</span>
+              <span id="mood-readout-sub" class="font-mono-code text-[10px] text-[var(--text-secondary)]">Freshly pulled &amp; plated on celadon</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Framed Wall Menu Panels Grid -->
+        <div id="four-menu-panels" class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 mt-8">
+          <!-- Populated dynamically into 4 wood-trimmed framed panels -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         6B. "WORK, SIP & GATHER" SEATING ZONES & SPACE AMENITIES
+         ========================================================================== -->
+    <section id="seating-zones" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-18">
+      <div class="section-reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div class="space-y-2 max-w-2xl">
+          <span class="font-mono-code text-xs uppercase tracking-widest text-[var(--accent-teak)]">04 / Seating &amp; Space Amenities</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight signage-neon-text">
+            Pick Your Favorite Corner.
+          </h2>
+          <p class="text-sm sm:text-base text-[var(--text-secondary)]">
+            Whether you’re opening a laptop over a V60 pour-over or catching up with friends over wings and fries till 11 PM, every zone is built around comfort.
+          </p>
+        </div>
+
+        <!-- Quick Amenity Pills -->
+        <div class="flex flex-wrap gap-2 text-xs font-mono-code">
+          <span class="px-3 py-1.5 rounded-full surface-marble border border-[var(--border-strong)]">📶 High-Speed Cafe Wi-Fi</span>
+          <span class="px-3 py-1.5 rounded-full surface-marble border border-[var(--border-strong)]">🔌 Wall Power Outlets</span>
+          <span class="px-3 py-1.5 rounded-full surface-marble border border-[var(--border-strong)]">❄️ Air-Conditioned Indoor</span>
+        </div>
+      </div>
+
+      <!-- 4 Distinct Seating Zone Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="section-reveal tilted-card rounded-[1.75rem] surface-marble border border-[var(--border-strong)] overflow-hidden flex flex-col justify-between shadow-md">
+          <div>
+            <div class="photo-frame aspect-[16/11] relative">
+              <img src="Screenshot 2026-12-16 141455.jpg" alt="Rattan Cane Table by the Dual-Goat Wall Relief" class="w-full h-full object-cover" loading="lazy" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#0E1614]/75 text-[#FFF3D6] font-mono-code text-[10px]">2–4 Guests</span>
+            </div>
+            <div class="p-5 space-y-2">
+              <h3 class="font-display font-bold text-lg">Rattan Cane Table by Goat Relief</h3>
+              <p class="text-xs text-[var(--text-secondary)] leading-relaxed">
+                Beneath our signature sculpted dual-goat plaster artwork with woven cane armchairs and warm ambient lighting.
+              </p>
+            </div>
+          </div>
+          <div class="px-5 pb-5 pt-2">
+            <button type="button" onclick="jumpToReserveWithZone('Rattan Cane Table by the Goat Relief')" class="liquid-btn w-full py-2.5 rounded-full border border-[var(--border-strong)] hover:bg-[#234B43] hover:text-[#FAF7F2] text-xs font-semibold transition-colors cursor-pointer">
+              Select This Corner →
+            </button>
+          </div>
+        </div>
+
+        <div class="section-reveal tilted-card rounded-[1.75rem] surface-marble border border-[var(--border-strong)] overflow-hidden flex flex-col justify-between shadow-md">
+          <div>
+            <div class="photo-frame aspect-[16/11] relative">
+              <img src="Screenshot 2026-12-16 141416.jpg" alt="Window Greenery Table near the glass entrance" class="w-full h-full object-cover" loading="lazy" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#0E1614]/75 text-[#FFF3D6] font-mono-code text-[10px]">2–4 Guests</span>
+            </div>
+            <div class="p-5 space-y-2">
+              <h3 class="font-display font-bold text-lg">Window Greenery Table</h3>
+              <p class="text-xs text-[var(--text-secondary)] leading-relaxed">
+                Overlooking our lush tropical planters along 1st Main Rd—bright natural daylight by afternoon and neon signage glow at dusk.
+              </p>
+            </div>
+          </div>
+          <div class="px-5 pb-5 pt-2">
+            <button type="button" onclick="jumpToReserveWithZone('Window Greenery Table')" class="liquid-btn w-full py-2.5 rounded-full border border-[var(--border-strong)] hover:bg-[#234B43] hover:text-[#FAF7F2] text-xs font-semibold transition-colors cursor-pointer">
+              Select This Corner →
+            </button>
+          </div>
+        </div>
+
+        <div class="section-reveal tilted-card rounded-[1.75rem] surface-marble border border-[var(--border-strong)] overflow-hidden flex flex-col justify-between shadow-md">
+          <div>
+            <div class="photo-frame aspect-[16/11] relative">
+              <img src="Screenshot 2026-12-16 141540.jpg" alt="Fluted Espresso Bar Counter View" class="w-full h-full object-cover" loading="lazy" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#0E1614]/75 text-[#FFF3D6] font-mono-code text-[10px]">1–2 Guests</span>
+            </div>
+            <div class="p-5 space-y-2">
+              <h3 class="font-display font-bold text-lg">Espresso Bar &amp; V60 Shelf View</h3>
+              <p class="text-xs text-[var(--text-secondary)] leading-relaxed">
+                Front-row seats to our fluted forest-teal counter, stainless espresso machine, and glass pastry showcase.
+              </p>
+            </div>
+          </div>
+          <div class="px-5 pb-5 pt-2">
+            <button type="button" onclick="jumpToReserveWithZone('Espresso Bar Counter View')" class="liquid-btn w-full py-2.5 rounded-full border border-[var(--border-strong)] hover:bg-[#234B43] hover:text-[#FAF7F2] text-xs font-semibold transition-colors cursor-pointer">
+              Select This Corner →
+            </button>
+          </div>
+        </div>
+
+        <div class="section-reveal tilted-card rounded-[1.75rem] fluted-teal-panel text-[#FAF7F2] border border-[#FFF3D6]/20 overflow-hidden flex flex-col justify-between shadow-md">
+          <div class="p-5 space-y-3">
+            <span class="inline-block px-2.5 py-1 rounded-full bg-[#FFF3D6]/15 text-[#FFF3D6] font-mono-code text-[10px]">6–10 Guests</span>
+            <h3 class="font-display font-bold text-xl text-[#FFF3D6]">Group Hangout &amp; Birthday Table</h3>
+            <p class="text-xs text-[#FAF7F2]/80 leading-relaxed">
+              Bringing the whole crew to Dollars Colony? We join our Carrara marble tables together for group coffee sessions, burgers, wings &amp; cheesecake platters.
+            </p>
+            <ul class="space-y-1.5 text-xs font-mono-code text-[#E2C69B] pt-1">
+              <li>✓ Custom group pre-order via WhatsApp</li>
+              <li>✓ Open till 11:00 PM (Mon–Sat)</li>
+              <li>✓ Whole cakes &amp; pastry jars available</li>
+            </ul>
+          </div>
+          <div class="px-5 pb-5 pt-2">
+            <a
+              href="https://wa.me/919019596754?text=Hi%20cafey%20Goat!%20We%27d%20love%20to%20book%20a%20group%20table%20for%206%2B%20guests%20at%20Dollars%20Colony."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="liquid-btn block text-center w-full py-2.5 rounded-full bg-[#FFF3D6] text-[#182420] hover:bg-white text-xs font-bold shadow-sm"
+            >
+              Inquire Group Table on WhatsApp ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         6C. FILTERABLE 10-FRAME "INSIDE & ON THE TABLE" LOOKBOOK GALLERY
+         ========================================================================== -->
+    <section id="lookbook-gallery" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-18">
+      <div class="section-reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div class="space-y-2">
+          <span class="font-mono-code text-xs uppercase tracking-widest text-[var(--accent-teak)]">05 / Unfiltered Cafe Lookbook</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight signage-neon-text">
+            Every Corner, Every Pour.
+          </h2>
+        </div>
+
+        <div class="inline-flex flex-wrap p-1 rounded-full surface-marble border border-[var(--border-strong)] text-xs font-mono-code gap-1">
+          <button type="button" data-gallery-filter="all" class="gallery-filter-btn px-3.5 py-1.5 rounded-full bg-[#234B43] text-[#FAF7F2] font-semibold cursor-pointer">All 10 Photos</button>
+          <button type="button" data-gallery-filter="space" class="gallery-filter-btn px-3.5 py-1.5 rounded-full text-[var(--text-secondary)] cursor-pointer">Architecture &amp; Interior</button>
+          <button type="button" data-gallery-filter="coffee" class="gallery-filter-btn px-3.5 py-1.5 rounded-full text-[var(--text-secondary)] cursor-pointer">Coffee &amp; Cocoa</button>
+          <button type="button" data-gallery-filter="food" class="gallery-filter-btn px-3.5 py-1.5 rounded-full text-[var(--text-secondary)] cursor-pointer">Plates &amp; Sides</button>
+        </div>
+      </div>
+
+      <div id="lookbook-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-5">
+        <!-- Populated dynamically from LOOKBOOK_PHOTOS -->
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         7. SOCIAL PROOF & DOLLARS COLONY COMMUNITY WALL
+         ========================================================================== -->
+    <section id="reviews" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <div class="section-reveal grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+        <!-- Left 5 Columns: Rating Anchor & Official Platform Links -->
+        <div class="lg:col-span-5 space-y-6">
+          <span class="font-mono-code text-xs uppercase tracking-widest text-[var(--accent-teak)]">06 / Neighborhood Love</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight leading-tight signage-neon-text">
+            4.8★ Across 553+ Bengaluru Guests.
+          </h2>
+          <p class="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+            From quiet weekday espresso sessions in Dollars Colony to late-evening burgers and wings with friends, here is what our regulars say—and where you can follow our daily pours.
+          </p>
+
+          <!-- Official Verified Platform Links -->
+          <div class="grid grid-cols-2 gap-3 pt-1">
+            <a href="https://maps.app.goo.gl/h7PQkc6VV8g8twqb7" target="_blank" rel="noopener noreferrer" class="liquid-btn flex items-center justify-between px-4 py-3 rounded-2xl surface-marble border border-[var(--border-strong)] hover:border-[#234B43] text-sm font-semibold">
+              <span>Google Maps</span>
+              <span class="font-mono-code text-xs text-[var(--accent-teak)]">4.8★ ↗</span>
+            </a>
+            <a href="https://www.instagram.com/cafeygoat/?hl=en" target="_blank" rel="noopener noreferrer" class="liquid-btn flex items-center justify-between px-4 py-3 rounded-2xl surface-marble border border-[var(--border-strong)] hover:border-[#234B43] text-sm font-semibold">
+              <span>Instagram</span>
+              <span class="font-mono-code text-xs text-[var(--accent-teak)]">@cafeygoat ↗</span>
+            </a>
+            <a href="https://magicpin.in/Bangalore/Dollars-Colony/Restaurant/Cafey-Goat/store/198544b" target="_blank" rel="noopener noreferrer" class="liquid-btn flex items-center justify-between px-4 py-3 rounded-2xl surface-marble border border-[var(--border-strong)] hover:border-[#234B43] text-sm font-semibold">
+              <span>Magicpin</span>
+              <span class="font-mono-code text-xs text-[var(--accent-teak)]">Store ↗</span>
+            </a>
+            <a href="https://www.localsaathi.in/business/cafey-goat-in-dollars-colony-in-bengaluru" target="_blank" rel="noopener noreferrer" class="liquid-btn flex items-center justify-between px-4 py-3 rounded-2xl surface-marble border border-[var(--border-strong)] hover:border-[#234B43] text-sm font-semibold">
+              <span>LocalSaathi</span>
+              <span class="font-mono-code text-xs text-[var(--accent-teak)]">Listing ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right 7 Columns: Asymmetric Masonry Guest Quotes + Cropped Ambiance Photo -->
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <article class="tilted-card rounded-3xl surface-marble border border-[var(--border-strong)] p-6 space-y-3 shadow-md">
+            <div class="flex items-center justify-between text-xs font-mono-code text-[var(--accent-teak)]">
+              <span>★★★★★ · Google Review</span>
+              <span>Coffee &amp; Vibe</span>
+            </div>
+            <p class="font-serif-editorial italic text-base sm:text-lg leading-relaxed">
+              “The fluted green counter, woven cane chairs, and warm plaster walls make this the best hidden gem in Dollars Colony. Their house latte art and dusted hot chocolate are spot on.”
+            </p>
+            <p class="font-mono-code text-xs text-[var(--text-secondary)]">— R.M.V. 2nd Stage Regular</p>
+          </article>
+
+          <div class="photo-frame rounded-3xl border border-[var(--border-strong)] aspect-[4/3] shadow-md relative">
+            <img
+              src="Screenshot 2026-12-16 141655.jpg"
+              alt="Cocoa-dusted hot chocolate in cream stoneware mug with woven rattan chair behind"
+              class="w-full h-full object-cover"
+              loading="lazy"
+            />
+            <div class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-[#0E1614]/75 text-[#FFF3D6] font-mono-code text-[10px]">
+              Dusted Hot Chocolate · Rattan Corner
+            </div>
+          </div>
+
+          <div class="photo-frame rounded-3xl border border-[var(--border-strong)] aspect-[4/3] shadow-md relative order-last sm:order-none">
+            <img
+              src="Screenshot 2026-12-16 141435.jpg"
+              alt="Grilled triangle sandwich with chips and brushed steel cafey Goat napkin holder"
+              class="w-full h-full object-cover"
+              loading="lazy"
+            />
+            <div class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-[#0E1614]/75 text-[#FFF3D6] font-mono-code text-[10px]">
+              Grilled Sandwich &amp; Branded Service
+            </div>
+          </div>
+
+          <article class="tilted-card rounded-3xl surface-marble border border-[var(--border-strong)] p-6 space-y-3 shadow-md">
+            <div class="flex items-center justify-between text-xs font-mono-code text-[var(--accent-teak)]">
+              <span>★★★★★ · Google Review</span>
+              <span>Food &amp; Service</span>
+            </div>
+            <p class="font-serif-editorial italic text-base sm:text-lg leading-relaxed">
+              “Super welcoming baristas and generous portions for ₹800 for two. The glazed wings with creamy dip and the gourmet burger with crispy chips never miss.”
+            </p>
+            <p class="font-mono-code text-xs text-[var(--text-secondary)]">— Bengaluru Cafe Hopper</p>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         8. RESERVE A RATTAN CORNER & DOLLARS COLONY VISIT HUB (45% / 55% SPLIT)
+         ========================================================================== -->
+    <section id="visit-reserve" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-24">
+      <div class="section-reveal grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+
+        <!-- Left 45% (5 Cols): Interactive Table Reservation Builder -->
+        <div class="lg:col-span-5 rounded-[2rem] surface-marble border border-[var(--border-strong)] shadow-xl p-6 sm:p-8 flex flex-col justify-between">
+          <div class="space-y-2 mb-6">
+            <div class="flex items-center justify-between">
+              <span class="font-mono-code text-xs uppercase tracking-widest text-[var(--accent-teak)]">07 / Table Booking</span>
+              <svg class="w-6 h-6 cafey-goat-emblem-wrap" viewBox="0 0 120 120" aria-hidden="true">
+                <use href="#cafey-goat-emblem" />
+              </svg>
+            </div>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight signage-neon-text">
+              Reserve a Rattan Corner.
+            </h2>
+            <p class="text-xs sm:text-sm text-[var(--text-secondary)]">
+              Pick your seating vibe and time—confirm instantaneously via WhatsApp (<span class="font-mono-code">+91 90195 96754</span>).
+            </p>
+          </div>
+
+          <form id="reservation-form" class="space-y-4">
+            <div>
+              <label for="res-name" class="block font-mono-code text-xs uppercase text-[var(--text-secondary)] mb-1">Your Name</label>
+              <input id="res-name" type="text" required placeholder="e.g. Karthik Rao" class="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-primary)] border border-[var(--border-strong)] text-sm focus:outline-none focus:border-[#234B43]" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="res-date" class="block font-mono-code text-xs uppercase text-[var(--text-secondary)] mb-1">Date</label>
+                <input id="res-date" type="date" required class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-primary)] border border-[var(--border-strong)] text-sm focus:outline-none focus:border-[#234B43]" />
+              </div>
+              <div>
+                <label for="res-time" class="block font-mono-code text-xs uppercase text-[var(--text-secondary)] mb-1">Time Slot</label>
+                <select id="res-time" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-primary)] border border-[var(--border-strong)] text-sm focus:outline-none focus:border-[#234B43]">
+                  <option value="10:30 AM">10:30 AM (Morning Brew)</option>
+                  <option value="01:00 PM">01:00 PM (Lunch &amp; Sandwiches)</option>
+                  <option value="04:30 PM">04:30 PM (Evening Pour-Over)</option>
+                  <option value="07:30 PM" selected>07:30 PM (Dinner &amp; Hangout)</option>
+                  <option value="09:30 PM">09:30 PM (Late Night Coffee)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block font-mono-code text-xs uppercase text-[var(--text-secondary)] mb-1">Party Size</label>
+              <div class="flex items-center justify-between px-4 py-2 rounded-xl bg-[var(--bg-primary)] border border-[var(--border-strong)]">
+                <button type="button" onclick="adjustGuests(-1)" class="w-8 h-8 rounded-full bg-[#234B43]/15 font-bold text-base cursor-pointer">−</button>
+                <span class="font-display font-bold text-base"><span id="guest-count-val">2</span> Guests</span>
+                <button type="button" onclick="adjustGuests(1)" class="w-8 h-8 rounded-full bg-[#234B43]/15 font-bold text-base cursor-pointer">+</button>
+              </div>
+            </div>
+
+            <div>
+              <label for="res-seating" class="block font-mono-code text-xs uppercase text-[var(--text-secondary)] mb-1">Preferred Seating Corner</label>
+              <select id="res-seating" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-primary)] border border-[var(--border-strong)] text-sm focus:outline-none focus:border-[#234B43]">
+                <option value="Rattan Cane Table by the Goat Relief">Rattan Cane Table by the Goat Relief</option>
+                <option value="Window Greenery Table">Window Greenery Table</option>
+                <option value="Espresso Bar Counter View">Espresso Bar Counter View</option>
+                <option value="Group Marble Table">Group Marble Table</option>
+              </select>
+            </div>
+
+            <button type="submit" class="magnetic-btn liquid-btn w-full py-3.5 rounded-full bg-[#234B43] hover:bg-[#1A3A34] text-[#FAF7F2] font-semibold text-sm sm:text-base shadow-lg cursor-pointer mt-2">
+              Confirm Corner via WhatsApp ↗
+            </button>
+          </form>
+        </div>
+
+        <!-- Right 55% (7 Cols): Dollars Colony Architectural Location Card -->
+        <div class="lg:col-span-7 rounded-[2rem] fluted-teal-panel text-[#FAF7F2] border border-[#FFF3D6]/20 shadow-2xl p-6 sm:p-9 flex flex-col justify-between relative overflow-hidden">
+          <div class="space-y-4 relative z-10">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0E1614]/50 border border-[#FFF3D6]/25 text-[#FFF3D6] font-mono-code text-xs">
+              <span>📍 DOLLARS COLONY · BENGALURU 560094</span>
+            </div>
+
+            <h3 class="font-display font-extrabold text-2xl sm:text-4xl text-[#FFF3D6] leading-tight">
+              19, 1st Main Rd, near Bank of Baroda, AGS Layout, Dollars Colony, R.M.V. 2nd Stage
+            </h3>
+
+            <p class="text-sm text-[#FAF7F2]/85 max-w-xl">
+              Look for our glowing <strong class="text-[#FFF3D6]">cafey Goat · ಕೆಫೆ ಗೋಟ್</strong> goat silhouette sign framed by lush green planters right near Bank of Baroda on 1st Main Road.
+            </p>
+
+            <!-- Action Buttons: Copy Address & Open Google Maps -->
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="https://maps.app.goo.gl/h7PQkc6VV8g8twqb7" target="_blank" rel="noopener noreferrer" class="magnetic-btn liquid-btn inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#FFF3D6] text-[#182420] font-semibold text-sm hover:bg-white shadow-md">
+                <span>Open in Google Maps</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <button type="button" onclick="copyCafeAddress()" class="liquid-btn inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#0E1614]/55 hover:bg-[#0E1614]/80 border border-[#FFF3D6]/30 text-[#FFF3D6] font-semibold text-sm cursor-pointer">
+                <span id="copy-address-label">Copy Full Address</span>
+                <span aria-hidden="true">📋</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Bottom Landmark & Exterior Night Reference Card -->
+          <div class="mt-8 pt-6 border-t border-[#FFF3D6]/15 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center relative z-10">
+            <div class="sm:col-span-5 photo-frame rounded-2xl aspect-[16/10] border border-[#FFF3D6]/25">
+              <img
+                src="Screenshot 2026-12-16 141416.jpg"
+                alt="Cafey Goat illuminated exterior facade on 1st Main Rd, Dollars Colony"
+                class="w-full h-full object-cover"
+                loading="lazy"
+              />
+            </div>
+            <div class="sm:col-span-7 space-y-2 text-xs sm:text-sm">
+              <div class="flex items-center justify-between font-mono-code text-[#E2C69B]">
+                <span>Landmark</span>
+                <span>Near Bank of Baroda</span>
+              </div>
+              <div class="flex items-center justify-between font-mono-code text-[#FAF7F2]/85">
+                <span>Mon – Sat</span>
+                <span class="text-[#FFF3D6]">10:00 AM – 11:00 PM</span>
+              </div>
+              <div class="flex items-center justify-between font-mono-code text-[#FAF7F2]/85">
+                <span>Sunday</span>
+                <span class="text-[#FFF3D6]">10:00 AM – 10:30 PM</span>
+              </div>
+              <p class="text-xs text-[#FAF7F2]/75 pt-1">
+                Easy two-wheeler &amp; roadside car parking along 1st Main Rd in AGS Layout, Dollars Colony.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         8B. NEIGHBORHOOD VISITOR GUIDE & INTERACTIVE FAQ ACCORDION
+         ========================================================================== -->
+    <section id="visitor-faq" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-18">
+      <div class="section-reveal text-center max-w-2xl mx-auto mb-10 space-y-2">
+        <span class="font-mono-code text-xs uppercase tracking-widest text-[var(--accent-teak)]">08 / Dollars Colony Visitor Guide</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight signage-neon-text">
+          Before You Drop By.
+        </h2>
+        <p class="text-sm sm:text-base text-[var(--text-secondary)]">
+          Quick answers on parking, laptop-friendly afternoon hours, vegetarian &amp; non-vegetarian plates, and WhatsApp pre-orders.
+        </p>
+      </div>
+
+      <div id="faq-accordion-list" class="section-reveal space-y-3">
+        <!-- Populated via JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================================================
+       9. FLUTED FOREST-TEAL EDITORIAL FOOTER (HIGH-CONTRAST & ZERO-OVERFLOW)
+       ========================================================================== -->
+  <footer class="footer-fluted-surface border-t border-[#FFF3D6]/20 mt-14 pt-14 pb-28 md:pb-12 relative overflow-hidden">
+    <!-- Top Warm LED Hairline Glow -->
+    <div aria-hidden="true" class="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#FFF3D6]/70 to-transparent"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[#FFF3D6]/15">
+
+        <!-- Columns 1–5: Brand Identity & Live Hours -->
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-2xl bg-[#0E1614]/45 border border-[#FFF3D6]/30 flex items-center justify-center shadow-lg shrink-0">
+              <svg class="w-8 h-8 text-[#FFF3D6]" viewBox="0 0 120 120" aria-hidden="true">
+                <use href="#cafey-goat-emblem" />
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-display font-extrabold text-xl text-[#FFF3D6] tracking-tight">cafey Goat</span>
+                <span class="font-kannada font-bold text-sm text-[#E2C69B]">ಕೆಫೆ ಗೋಟ್</span>
+              </div>
+              <p class="font-mono-code text-[11px] text-[#FAF7F2]/75">Specialty Coffee &amp; Bistro · Dollars Colony</p>
+            </div>
+          </div>
+
+          <p class="text-sm text-[#FAF7F2]/80 max-w-md leading-relaxed">
+            Warm hand-troweled plaster walls, woven rattan chairs, rosetta espresso pours, and rib-sticking bistro plates in R.M.V. 2nd Stage, Bengaluru.
+          </p>
+
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0E1614]/50 border border-[#FFF3D6]/20 text-xs font-mono-code text-[#FFF3D6]">
+            <span>★ 4.8 Rated (553+ Reviews)</span>
+            <span class="text-[#E2C69B]">·</span>
+            <span>₹800 for two</span>
+          </div>
+        </div>
+
+        <!-- Columns 6–8: Quick Navigation -->
+        <div class="md:col-span-3 space-y-3">
+          <h4 class="font-mono-code text-xs uppercase tracking-widest text-[#E2C69B]">Explore Cafe</h4>
+          <ul class="space-y-2 text-sm text-[#FAF7F2]/85">
+            <li><a href="#inside-space" data-scroll-to="#inside-space" class="hover:text-[#FFF3D6] transition-colors">The Space &amp; Hotspots</a></li>
+            <li><a href="#signature-plates" data-scroll-to="#signature-plates" class="hover:text-[#FFF3D6] transition-colors">Signature Plates &amp; Pours</a></li>
+            <li><a href="#brew-customizer" data-scroll-to="#brew-customizer" class="hover:text-[#FFF3D6] transition-colors">Brew &amp; Plate Customizer</a></li>
+            <li><a href="#menu-boards" data-scroll-to="#menu-boards" class="hover:text-[#FFF3D6] transition-colors">4-Panel Wall Menu</a></li>
+            <li><a href="#seating-zones" data-scroll-to="#seating-zones" class="hover:text-[#FFF3D6] transition-colors">Seating Zones &amp; Wi-Fi</a></li>
+            <li><a href="#lookbook-gallery" data-scroll-to="#lookbook-gallery" class="hover:text-[#FFF3D6] transition-colors">10-Frame Cafe Lookbook</a></li>
+            <li><a href="#visitor-faq" data-scroll-to="#visitor-faq" class="hover:text-[#FFF3D6] transition-colors">Visitor Guide &amp; FAQ</a></li>
+          </ul>
+        </div>
+
+        <!-- Columns 9–12: Dollars Colony Address & Official Channels -->
+        <div class="md:col-span-4 space-y-3">
+          <h4 class="font-mono-code text-xs uppercase tracking-widest text-[#E2C69B]">Visit Dollars Colony</h4>
+          <p class="text-sm text-[#FAF7F2]/85 leading-relaxed">
+            19, 1st Main Rd, near Bank of Baroda, AGS Layout, Dollars Colony, R.M.V. 2nd Stage, Bengaluru 560094
+          </p>
+          <div class="text-xs font-mono-code text-[#FAF7F2]/80 space-y-1">
+            <p>Mon–Sat: <span class="text-[#FFF3D6]">10:00 AM – 11:00 PM</span></p>
+            <p>Sunday: <span class="text-[#FFF3D6]">10:00 AM – 10:30 PM</span></p>
+            <p>Direct / WhatsApp: <a href="tel:+919019596754" class="text-[#FFF3D6] underline hover:text-white">+91 90195 96754</a></p>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-2">
+            <a href="https://maps.app.goo.gl/h7PQkc6VV8g8twqb7" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-[#FFF3D6] text-[#182420] text-xs font-semibold hover:bg-white transition-colors">
+              Google Maps ↗
+            </a>
+            <a href="https://www.instagram.com/cafeygoat/?hl=en" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-[#0E1614]/55 border border-[#FFF3D6]/25 text-[#FFF3D6] text-xs font-medium hover:bg-[#0E1614]/80 transition-colors">
+              Instagram ↗
+            </a>
+            <a href="https://magicpin.in/Bangalore/Dollars-Colony/Restaurant/Cafey-Goat/store/198544b" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-[#0E1614]/55 border border-[#FFF3D6]/25 text-[#FFF3D6] text-xs font-medium hover:bg-[#0E1614]/80 transition-colors">
+              Magicpin ↗
+            </a>
+            <a href="https://www.localsaathi.in/business/cafey-goat-in-dollars-colony-in-bengaluru" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-[#0E1614]/55 border border-[#FFF3D6]/25 text-[#FFF3D6] text-xs font-medium hover:bg-[#0E1614]/80 transition-colors">
+              LocalSaathi ↗
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Oversized Architectural Wordmark & Bottom Bar -->
+      <div class="pt-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="flex flex-wrap items-center gap-4">
+          <svg class="w-12 h-12 sm:w-16 sm:h-16 text-[#FFF3D6] shrink-0" viewBox="0 0 120 120" aria-hidden="true">
+            <use href="#cafey-goat-emblem" />
+          </svg>
+          <div class="font-display font-extrabold tracking-tight leading-none text-[#FFF3D6] select-none" style="font-size: clamp(2.4rem, 7.5vw, 6.2rem);">
+            cafey Goat
+          </div>
+          <span class="font-kannada font-extrabold text-2xl sm:text-4xl text-[#E2C69B]/90">ಕೆಫೆ ಗೋಟ್</span>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between lg:justify-end gap-4 text-xs font-mono-code text-[#FAF7F2]/75">
+          <span>© 2026 cafey Goat · Bengaluru</span>
+          <a href="#top" data-scroll-to="#top" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#0E1614]/60 border border-[#FFF3D6]/25 text-[#FFF3D6] hover:bg-[#FFF3D6] hover:text-[#182420] transition-colors">
+            <span>Back to Top</span>
+            <span aria-hidden="true">↑</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       10. INTERACTIVE MODALS, DRAWERS & TOAST FEEDBACK
+       ========================================================================== -->
+  <!-- Lightbox / Dish Detail Modal -->
+  <div id="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#0E1614]/82 backdrop-blur-md opacity-0 transition-opacity duration-300">
+    <div id="lightbox-panel" class="relative w-full max-w-2xl rounded-[2rem] surface-marble border border-[var(--border-strong)] shadow-2xl overflow-hidden scale-95 transition-transform duration-300">
+      <button type="button" onclick="closeLightbox()" aria-label="Close Preview" class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-[#0E1614]/75 text-[#FFF3D6] flex items-center justify-center hover:bg-[#0E1614] cursor-pointer">
+        ✕
+      </button>
+      <div class="aspect-[16/10] bg-[#182420] relative">
+        <img id="lightbox-img" src="" alt="" class="w-full h-full object-cover" />
+        <button id="lightbox-prev-btn" type="button" onclick="navigateLightbox(-1)" aria-label="Previous Frame" class="hidden absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#0E1614]/75 text-[#FFF3D6] items-center justify-center hover:bg-[#0E1614] cursor-pointer">←</button>
+        <button id="lightbox-next-btn" type="button" onclick="navigateLightbox(1)" aria-label="Next Frame" class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#0E1614]/75 text-[#FFF3D6] items-center justify-center hover:bg-[#0E1614] cursor-pointer">→</button>
+      </div>
+      <div class="p-6 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <h3 id="lightbox-title" class="font-display font-bold text-xl sm:text-2xl"></h3>
+          <span id="lightbox-counter" class="font-mono-code text-xs text-[var(--accent-teak)]"></span>
+        </div>
+        <p id="lightbox-desc" class="text-sm text-[var(--text-secondary)] leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Out Table Pre-Order / WhatsApp Tray Drawer -->
+  <div id="order-drawer-backdrop" class="fixed inset-0 z-50 hidden bg-[#0E1614]/65 backdrop-blur-sm opacity-0 transition-opacity duration-300">
+    <aside id="order-drawer" aria-label="Table Pre-Order Tray" data-lenis-prevent class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-[var(--bg-elevated)] border-l border-[var(--border-strong)] shadow-2xl p-6 flex flex-col justify-between translate-x-full transition-transform duration-300">
+      <div class="flex items-center justify-between pb-4 border-b border-[var(--border-subtle)]">
+        <div class="flex items-center gap-2.5">
+          <svg class="w-6 h-6 cafey-goat-emblem-wrap" viewBox="0 0 120 120" aria-hidden="true">
+            <use href="#cafey-goat-emblem" />
+          </svg>
+          <div>
+            <h3 class="font-display font-bold text-lg">Your Table Pre-Order Tray</h3>
+            <p class="font-mono-code text-[11px] text-[var(--text-secondary)]">Send directly to cafey Goat (+91 90195 96754)</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeOrderDrawer()" aria-label="Close Tray" class="w-8 h-8 rounded-full border border-[var(--border-strong)] flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+
+      <div id="tray-items-list" class="flex-1 overflow-y-auto py-4 space-y-3">
+        <!-- Populated dynamically -->
+      </div>
+
+      <div class="pt-4 border-t border-[var(--border-subtle)] space-y-3">
+        <div class="flex items-center justify-between font-display font-bold text-lg">
+          <span>Estimated Subtotal</span>
+          <span id="tray-subtotal" class="font-mono-code text-[var(--accent-teak)]">₹0</span>
+        </div>
+        <button type="button" onclick="sendTrayToWhatsApp()" class="liquid-btn w-full py-3.5 rounded-full bg-[#234B43] hover:bg-[#1A3A34] text-[#FAF7F2] font-semibold text-sm shadow-lg cursor-pointer">
+          Send Pre-Order via WhatsApp ↗
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-banner" role="status" aria-live="polite" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-[#182420] text-[#FFF3D6] border border-[#FFF3D6]/25 shadow-2xl font-mono-code text-xs opacity-0 pointer-events-none transition-all duration-300 translate-y-3">
+    Action completed
+  </div>
+
+  <!-- ==========================================================================
+       11. APPLICATION DATA & INTERACTIVE CONTROLLERS
+       ========================================================================== -->
+  <script>
+    // --------------------------------------------------------------------------
+    // A. VERIFIED CAFE DATA ARRAYS (ALL 10 LOCAL SCREENSHOTS)
+    // --------------------------------------------------------------------------
+    const CAFE_CYLINDER_IMAGES = [
+      { src: "Screenshot 2026-12-16 141416.jpg", title: "Glowing Night Storefront" },
+      { src: "Screenshot 2026-12-16 141429.jpg", title: "House Rosetta Latte" },
+      { src: "Screenshot 2026-12-16 141455.jpg", title: "Fluted Forest-Teal Bar" },
+      { src: "Screenshot 2026-12-16 141639.jpg", title: "Knife-Pierced Gourmet Burger" },
+      { src: "Screenshot 2026-12-16 141540.jpg", title: "4 Framed Menu Boards" },
+      { src: "Screenshot 2026-12-16 141423.jpg", title: "Glazed Herb Wings & Dip" },
+      { src: "Screenshot 2026-12-16 141513.jpg", title: "V60 Shelf & Cane Chairs" },
+      { src: "Screenshot 2026-12-16 141435.jpg", title: "Grilled Triangle Sandwich" },
+      { src: "Screenshot 2026-12-16 141655.jpg", title: "Dusted Hot Chocolate" },
+      { src: "Screenshot 2026-12-16 141702.jpg", title: "Ribbed-Boat Seasoned Fries" }
+    ];
+
+    const HOTSPOTS = [
+      {
+        tag: "Pin 01 · Sculptural Wall Art",
+        title: "Hand-Sculpted Dual-Goat Wall Relief",
+        desc: "Mounted across our warm cream plaster wall, the architectural tone-on-tone goat silhouette honors our namesake with bespoke gallery warmth."
+      },
+      {
+        tag: "Pin 02 · Plaster Wall Craft",
+        title: "3D Embossed Coffee-Bean Plaster Reliefs",
+        desc: "Hand-applied roasted bean reliefs ripple across the main seating wall, catching soft afternoon daylight and evening LEDs."
+      },
+      {
+        tag: "Pin 03 · Espresso Bar Architecture",
+        title: "Fluted Forest-Teal Espresso Bar",
+        desc: "Ribbed deep-green vertical slotting topped with white Carrara marble and a warm under-counter LED strip."
+      },
+      {
+        tag: "Pin 04 · Tactile Seating",
+        title: "Mid-Century Walnut & Woven Rattan Chairs",
+        desc: "Breathable woven cane backrests paired with forest-green upholstered seats for long, comfortable Dollars Colony conversations."
+      }
+    ];
+
+    const SIGNATURE_DISHES = [
+      {
+        id: "sig-latte",
+        name: "Signature House Rosetta Latte",
+        category: "Coffee Hot & Pour-Over",
+        price: 190,
+        diet: "veg",
+        img: "Screenshot 2026-12-16 141429.jpg",
+        note: "Velvety micro-foamed milk poured over a double espresso shot in our branded cream cafey Goat stoneware cup.",
+        pairing: "Pairs effortlessly with our Grilled Triangle Club Sandwich"
+      },
+      {
+        id: "sig-burger",
+        name: "Knife-Pierced Gourmet Burger",
+        category: "Burgers & Small Plates",
+        price: 260,
+        diet: "nonveg",
+        img: "Screenshot 2026-12-16 141639.jpg",
+        note: "Toasted brioche bun, juicy house-seasoned patty, crisp lettuce, and signature sauce served with golden potato chips on celadon stoneware.",
+        pairing: "Best enjoyed alongside a Cold Brew or Classic Frappe"
+      },
+      {
+        id: "sig-wings",
+        name: "Glazed Herb-Dusted Chicken Wings",
+        category: "Burgers & Small Plates",
+        price: 250,
+        diet: "nonveg",
+        img: "Screenshot 2026-12-16 141423.jpg",
+        note: "Sticky-glazed wings finished with fresh chopped herbs and paired with a cooling creamy garlic herb dip on sage stoneware.",
+        pairing: "Balance the glaze with a chilled Peach Iced Tea"
+      },
+      {
+        id: "sig-sandwich",
+        name: "Grilled Triangle Club Sandwich",
+        category: "Sandwiches & Panini",
+        price: 210,
+        diet: "veg",
+        img: "Screenshot 2026-12-16 141435.jpg",
+        note: "Golden-pressed grill marks, layered herbed filling, salted potato chips, and house dip served with our goat-emblem steel napkin holder.",
+        pairing: "Classic afternoon match with Cappuccino or V60 Pour-Over"
+      },
+      {
+        id: "sig-hotchoc",
+        name: "Belgian Dusted Hot Chocolate",
+        category: "Hot Chocolate & Shakes",
+        price: 210,
+        diet: "veg",
+        img: "Screenshot 2026-12-16 141655.jpg",
+        note: "Rich single-origin cocoa steamed to a lush velvet finish and generously dusted with dark chocolate shavings.",
+        pairing: "Wonderful after-hours treat beside our Seasoned Fries"
+      },
+      {
+        id: "sig-fries",
+        name: "Peri-Peri Spiced Golden Fries",
+        category: "Burgers & Small Plates",
+        price: 160,
+        diet: "veg",
+        img: "Screenshot 2026-12-16 141702.jpg",
+        note: "Crisp skin-on fries tossed in house spice dust and fresh herbs, plated in our signature elongated ribbed celadon boat.",
+        pairing: "Ideal table shareable with Thick Chocolate Shake"
+      }
+    ];
+
+    const CUSTOMIZER_BREWS = [
+      {
+        id: "brew-latte",
+        name: "Signature House Latte",
+        price: 190,
+        img: "Screenshot 2026-12-16 141429.jpg",
+        note: "Silky heart-rosetta double-shot espresso in our branded cream ceramic cup."
+      },
+      {
+        id: "brew-hotchoc",
+        name: "Belgian Hot Chocolate",
+        price: 210,
+        img: "Screenshot 2026-12-16 141655.jpg",
+        note: "Rich cocoa-dusted Belgian hot chocolate steamed to velvety perfection."
+      },
+      {
+        id: "brew-v60",
+        name: "Manual V60 Pour-Over",
+        price: 210,
+        img: "Screenshot 2026-12-16 141513.jpg",
+        note: "Clean, aromatic single-estate filter brew hand-poured at our timber shelf."
+      },
+      {
+        id: "brew-iced",
+        name: "Iced Latte / Cold Brew",
+        price: 200,
+        img: "Screenshot 2026-12-16 141429.jpg",
+        note: "Chilled espresso over crystal ice for warm Dollars Colony afternoons."
+      }
+    ];
+
+    const CUSTOMIZER_MODS = [
+      { id: "mod-whole", label: "Regular Whole Milk (+₹0)", delta: 0 },
+      { id: "mod-oat", label: "Barista Oat Milk (+₹40)", delta: 40 },
+      { id: "mod-shot", label: "Extra Espresso Shot (+₹45)", delta: 45 },
+      { id: "mod-cocoa", label: "Extra Cocoa Dusting (+₹20)", delta: 20 }
+    ];
+
+    const CUSTOMIZER_PLATES = [
+      {
+        id: "plate-burger",
+        name: "Knife-Pierced Gourmet Burger",
+        price: 260,
+        img: "Screenshot 2026-12-16 141639.jpg",
+        note: "Paired with our steak-knife gourmet burger & crispy house potato chips."
+      },
+      {
+        id: "plate-wings",
+        name: "Glazed Herb Chicken Wings",
+        price: 250,
+        img: "Screenshot 2026-12-16 141423.jpg",
+        note: "Paired with sticky herb-dusted wings and creamy garlic dip on celadon."
+      },
+      {
+        id: "plate-sandwich",
+        name: "Grilled Triangle Sandwich",
+        price: 210,
+        img: "Screenshot 2026-12-16 141435.jpg",
+        note: "Paired with golden-grilled triangle sandwich & salted house chips."
+      },
+      {
+        id: "plate-fries",
+        name: "Peri-Peri Golden Fries",
+        price: 160,
+        img: "Screenshot 2026-12-16 141702.jpg",
+        note: "Paired with seasoned fries in our signature ribbed celadon boat."
+      }
+    ];
+
+    const MENU_PANELS = [
+      {
+        panelNumber: "Board 01",
+        title: "Coffee Hot & Pour-Over",
+        subtitle: "Specialty Espresso Bar",
+        items: [
+          { id: "m-latte", name: "Signature House Latte", price: 190, diet: "veg", img: "Screenshot 2026-12-16 141429.jpg" },
+          { id: "m-capp", name: "Artisanal Cappuccino", price: 180, diet: "veg", img: "Screenshot 2026-12-16 141429.jpg" },
+          { id: "m-v60", name: "Manual V60 Pour-Over", price: 210, diet: "veg", img: "Screenshot 2026-12-16 141513.jpg" },
+          { id: "m-esp", name: "Double Espresso / Americano", price: 150, diet: "veg", img: "Screenshot 2026-12-16 141540.jpg" }
+        ]
+      },
+      {
+        panelNumber: "Board 02",
+        title: "Cold Coffee, Cocoa & Shakes",
+        subtitle: "Chilled & Dusted Favorites",
+        items: [
+          { id: "m-hotchoc", name: "Belgian Dusted Hot Chocolate", price: 210, diet: "veg", img: "Screenshot 2026-12-16 141655.jpg" },
+          { id: "m-coldbrew", name: "18-Hour Signature Cold Brew", price: 200, diet: "veg", img: "Screenshot 2026-12-16 141429.jpg" },
+          { id: "m-frappe", name: "Classic Espresso Frappe", price: 220, diet: "veg", img: "Screenshot 2026-12-16 141655.jpg" },
+          { id: "m-icedtea", name: "Peach & Lemon Iced Tea", price: 170, diet: "veg", img: "Screenshot 2026-12-16 141455.jpg" }
+        ]
+      },
+      {
+        panelNumber: "Board 03",
+        title: "Sandwiches, Burgers & Panini",
+        subtitle: "Served with House Potato Chips",
+        items: [
+          { id: "m-burger", name: "Knife-Pierced Gourmet Burger", price: 260, diet: "nonveg", img: "Screenshot 2026-12-16 141639.jpg" },
+          { id: "m-club", name: "Grilled Triangle Club Sandwich", price: 210, diet: "veg", img: "Screenshot 2026-12-16 141435.jpg" },
+          { id: "m-panini", name: "Herb-Roasted Chicken Panini", price: 240, diet: "nonveg", img: "Screenshot 2026-12-16 141435.jpg" },
+          { id: "m-cheesepanini", name: "Pesto & Melted Cheese Panini", price: 220, diet: "veg", img: "Screenshot 2026-12-16 141435.jpg" }
+        ]
+      },
+      {
+        panelNumber: "Board 04",
+        title: "Small Plates, Bowls & Bakery",
+        subtitle: "Celadon Stoneware & Glass Case",
+        items: [
+          { id: "m-wings", name: "Glazed Herb-Dusted Chicken Wings", price: 250, diet: "nonveg", img: "Screenshot 2026-12-16 141423.jpg" },
+          { id: "m-fries", name: "Peri-Peri Spiced Golden Fries", price: 160, diet: "veg", img: "Screenshot 2026-12-16 141702.jpg" },
+          { id: "m-smoothie", name: "House Berry & Granola Smoothie Bowl", price: 240, diet: "veg", img: "Screenshot 2026-12-16 141540.jpg" },
+          { id: "m-cheesecake", name: "Glass-Case Baked Cheesecake", price: 220, diet: "veg", img: "Screenshot 2026-12-16 141540.jpg" }
+        ]
+      }
+    ];
+
+    const LOOKBOOK_PHOTOS = [
+      { src: "Screenshot 2026-12-16 141416.jpg", cat: "space", title: "Glowing Night Facade & Bilingual Signage", desc: "Backlit cafey Goat and ಕೆಫೆ ಗೋಟ್ goat emblem welcoming Dollars Colony guests along 1st Main Rd." },
+      { src: "Screenshot 2026-12-16 141429.jpg", cat: "coffee", title: "Signature House Rosetta Latte", desc: "Heart rosetta latte art served in our branded cream ceramic mug on warm oak tables." },
+      { src: "Screenshot 2026-12-16 141639.jpg", cat: "food", title: "Knife-Pierced Gourmet Burger & Chips", desc: "Signature brioche burger with house potato chips and dip on sage-celadon stoneware." },
+      { src: "Screenshot 2026-12-16 141455.jpg", cat: "space", title: "Fluted Forest-Teal Bar & Dual-Goat Relief", desc: "Wide view of our ribbed counter, 3D coffee-bean wall accents, and woven cane seating." },
+      { src: "Screenshot 2026-12-16 141423.jpg", cat: "food", title: "Glazed Herb Wings & Creamy Dip", desc: "Herb-garnished glazed chicken wings served with creamy garlic dip on Carrara marble." },
+      { src: "Screenshot 2026-12-16 141540.jpg", cat: "space", title: "Teak Slats & 4 Framed Wall Menu Boards", desc: "Stainless espresso setup, glass pastry showcase, and four illuminated menu panels." },
+      { src: "Screenshot 2026-12-16 141655.jpg", cat: "coffee", title: "Cocoa-Dusted Belgian Hot Chocolate", desc: "Velvety dusted hot chocolate in cream stoneware beside woven cane chairs." },
+      { src: "Screenshot 2026-12-16 141435.jpg", cat: "food", title: "Grilled Triangle Sandwich & Steel Napkin Holder", desc: "Crisp grilled sandwich with salted chips and our goat-cutout brushed steel napkin holder." },
+      { src: "Screenshot 2026-12-16 141513.jpg", cat: "space", title: "V60 Pour-Over Dripper & Rattan Nook", desc: "Manual V60 glassware on timber shelving beneath the sculpted dual-goat relief." },
+      { src: "Screenshot 2026-12-16 141702.jpg", cat: "food", title: "Seasoned Golden Fries in Celadon Boat", desc: "Crisp herb-dusted fries served in an elongated ribbed celadon stoneware plate." }
+    ];
+
+    const FAQ_ITEMS = [
+      {
+        q: "Where exactly is cafey Goat located in Dollars Colony?",
+        a: "We are located at 19, 1st Main Rd, right near Bank of Baroda, AGS Layout, Dollars Colony, R.M.V. 2nd Stage, Bengaluru 560094. Look for our glowing bilingual 'cafey Goat · ಕೆಫೆ ಗೋಟ್' sign framed by lush green planters."
+      },
+      {
+        q: "What are your daily opening and closing hours?",
+        a: "We are open Monday through Saturday from 10:00 AM to 11:00 PM, and on Sundays from 10:00 AM to 10:30 PM—ideal for morning espresso, afternoon work sessions, or late-evening hangouts."
+      },
+      {
+        q: "Is cafey Goat good for working on a laptop or group hangouts?",
+        a: "Yes! We offer high-speed cafe Wi-Fi, accessible wall power outlets, air-conditioned indoor seating with ergonomic walnut-and-cane chairs, plus marble tables we can join together for groups of 6 to 10 guests."
+      },
+      {
+        q: "Do you have both Vegetarian and Non-Vegetarian options?",
+        a: "Absolutely. Our 4-Panel Menu features vegetarian favorites like Grilled Triangle Club Sandwiches, Pesto Panini, Peri-Peri Fries, Smoothie Bowls, and Cheesecakes alongside Non-Veg signatures like our Knife-Pierced Gourmet Burger and Glazed Herb Wings."
+      },
+      {
+        q: "How does the WhatsApp Pre-Order Tray & Table Reservation work?",
+        a: "Add any drinks or plates to your Table Tray or fill out the Reserve a Rattan Corner form, and one tap formats a pre-filled WhatsApp message directly to +91 90195 96754 so our baristas can confirm your spot or have your order ready."
+      }
+    ];
+
+    // --------------------------------------------------------------------------
+    // B. LIVE BENGALURU IST STATUS & DUAL THEME ENGINE
+    // --------------------------------------------------------------------------
+    function updateLiveStatus() {
+      const dot = document.getElementById("live-status-dot");
+      const text = document.getElementById("live-status-text");
+      if (!dot || !text) return;
+
+      try {
+        const nowIst = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Kolkata" }));
+        const day = nowIst.getDay(); // 0 = Sun
+        const mins = nowIst.getHours() * 60 + nowIst.getMinutes();
+        const openMins = 10 * 60; // 10:00 AM
+        const closeMins = day === 0 ? 22 * 60 + 30 : 23 * 60; // 10:30 PM Sun, 11:00 PM Mon-Sat
+
+        if (mins >= openMins && mins < closeMins) {
+          dot.className = "w-2 h-2 rounded-full bg-emerald-500 animate-pulse";
+          text.textContent = day === 0 ? "Brewing Now · Till 10:30 PM IST" : "Brewing Now · Till 11:00 PM IST";
+        } else {
+          dot.className = "w-2 h-2 rounded-full bg-amber-500";
+          text.textContent = "Opens at 10:00 AM IST";
+        }
+      } catch (e) {
+        text.textContent = "Open Daily · 10 AM – 11 PM";
+      }
+    }
+
+    function setTheme(mode) {
+      const html = document.documentElement;
+      const icon = document.getElementById("theme-icon");
+      const label = document.getElementById("theme-label");
+      const dayBtn = document.getElementById("atmos-day-btn");
+      const nightBtn = document.getElementById("atmos-night-btn");
+
+      if (mode === "dark") {
+        html.classList.add("dark");
+        if (icon) icon.textContent = "☀️";
+        if (label) label.textContent = "Day Plaster";
+        if (nightBtn) nightBtn.className = "px-4 py-1.5 rounded-full text-xs font-mono-code font-semibold bg-[#FFF3D6] text-[#182420] transition-all cursor-pointer";
+        if (dayBtn) dayBtn.className = "px-4 py-1.5 rounded-full text-xs font-mono-code font-semibold text-[var(--text-secondary)] transition-all cursor-pointer";
+      } else {
+        html.classList.remove("dark");
+        if (icon) icon.textContent = "🌙";
+        if (label) label.textContent = "Night Glow";
+        if (dayBtn) dayBtn.className = "px-4 py-1.5 rounded-full text-xs font-mono-code font-semibold bg-[#234B43] text-[#FAF7F2] transition-all cursor-pointer";
+        if (nightBtn) nightBtn.className = "px-4 py-1.5 rounded-full text-xs font-mono-code font-semibold text-[var(--text-secondary)] transition-all cursor-pointer";
+      }
+    }
+
+    function setAtmosphereMode(mode) {
+      setTheme(mode);
+      showToast(mode === "dark" ? "Switched to After-Hours Glowing Signage Mode" : "Switched to Daylight Plaster Mode");
+    }
+
+    // --------------------------------------------------------------------------
+    // C. HERO FLOATING FEATURED CARD CYCLER
+    // --------------------------------------------------------------------------
+    const HERO_FLOAT_SLIDES = [
+      { img: "Screenshot 2026-12-16 141429.jpg", title: "House Rosetta Latte", price: "₹190", sub: "Branded stoneware", desc: "Heart rosetta latte art poured in our branded cream cafey Goat ceramic mug." },
+      { img: "Screenshot 2026-12-16 141639.jpg", title: "Gourmet Burger & Chips", price: "₹260", sub: "Celadon stoneware", desc: "Knife-pierced brioche burger with house potato chips and dip." },
+      { img: "Screenshot 2026-12-16 141423.jpg", title: "Glazed Herb Wings", price: "₹250", sub: "Creamy garlic dip", desc: "Sticky herb-dusted chicken wings served on sage-celadon stoneware." },
+      { img: "Screenshot 2026-12-16 141655.jpg", title: "Dusted Hot Chocolate", price: "₹210", sub: "Single-origin cocoa", desc: "Rich cocoa-dusted Belgian hot chocolate beside our woven rattan seating." }
+    ];
+    let heroFloatIndex = 0;
+
+    function cycleHeroFloatCard() {
+      heroFloatIndex = (heroFloatIndex + 1) % HERO_FLOAT_SLIDES.length;
+      const slide = HERO_FLOAT_SLIDES[heroFloatIndex];
+      const imgEl = document.getElementById("hero-float-img");
+      const titleEl = document.getElementById("hero-float-title");
+      const priceEl = document.getElementById("hero-float-price");
+      const subEl = document.getElementById("hero-float-sub");
+      const dotsEl = document.getElementById("hero-float-dots");
+
+      if (imgEl) {
+        imgEl.style.opacity = "0.35";
+        setTimeout(() => {
+          imgEl.src = slide.img;
+          imgEl.alt = slide.title;
+          imgEl.style.opacity = "1";
+        }, 160);
+      }
+      if (titleEl) titleEl.textContent = slide.title;
+      if (priceEl) priceEl.textContent = slide.price;
+      if (subEl) subEl.textContent = slide.sub;
+      if (dotsEl) {
+        Array.from(dotsEl.children).forEach((dot, idx) => {
+          dot.className = idx === heroFloatIndex
+            ? "w-3 h-1.5 rounded-full bg-[#FFF3D6] transition-all"
+            : "w-1.5 h-1.5 rounded-full bg-[#FFF3D6]/45 transition-all";
+        });
+      }
+    }
+
+    function openHeroFloatDishModal() {
+      const slide = HERO_FLOAT_SLIDES[heroFloatIndex];
+      openLightbox(slide.img, `${slide.title} · ${slide.price}`, slide.desc);
+    }
+
+    // --------------------------------------------------------------------------
+    // E. 3D CURVED CYLINDRICAL TILTED GRID HERO (CONTINUOUS 60FPS RAF CYLINDER)
+    // --------------------------------------------------------------------------
+    const TGH_SLICES = 16;
+    const TGH_CAMERA = 1.6;
+    const TGH_MAX_WIDTH = 55;
+    let tghCurveDeg = 80;
+    let tghTilesPerSec = 0.34;
+    let tghPhase = 0;
+    let tghLastTs = null;
+    let tghRafId = null;
+    let tghGeometry = null;
+
+    function tghArc(bendRad) {
+      return (TGH_CAMERA - 1 + Math.cos(bendRad)) / (2 * TGH_CAMERA * Math.sin(bendRad));
+    }
+
+    function preloadCylinderImages() {
+      CAFE_CYLINDER_IMAGES.forEach((item) => {
+        const img = new Image();
+        img.src = item.src;
+      });
+    }
+
+    function buildTiltedCylinderHero() {
+      const heroEl = document.getElementById("tilted-cylinder-hero");
+      const stageEl = document.getElementById("tgh-stage");
+      if (!heroEl || !stageEl) return;
+
+      const width = heroEl.clientWidth || 1200;
+      const height = heroEl.clientHeight || 540;
+      const tileHeightPct = 31;
+      const aspect = 16 / 10;
+      const gapPct = 8;
+      const axisPct = 58;
+
+      const bend = (Math.min(85, Math.max(5, tghCurveDeg)) * Math.PI) / 180;
+      const tileH = Math.min((tileHeightPct / 100) * height, ((TGH_MAX_WIDTH / 100) * width) / aspect);
+      const tileW = tileH * aspect;
+      const radiusPx = width * tghArc(bend);
+      if (!(tileH > 0) || !(radiusPx > 0)) return;
+
+      const deg = (rad) => (rad * 180) / Math.PI;
+      const unitDeg = deg(tileH / radiusPx);
+      const pitchDeg = (aspect + gapPct / 100) * unitDeg;
+      const limitDeg = deg(bend) + (aspect * unitDeg) / 2;
+      const columns = Math.min(24, Math.max(6, Math.ceil((2 * limitDeg) / pitchDeg) + 2));
+      const sweepDeg = (columns * pitchDeg) / 2;
+
+      const turn = (angleDeg) =>
+        `translateZ(${radiusPx.toFixed(2)}px) rotateY(${angleDeg.toFixed(4)}deg) translateZ(-${radiusPx.toFixed(2)}px)`;
+
+      stageEl.style.perspective = `${(radiusPx * TGH_CAMERA).toFixed(2)}px`;
+      stageEl.style.perspectiveOrigin = `50% ${axisPct}%`;
+      stageEl.innerHTML = "";
+
+      const share = aspect / TGH_SLICES;
+      const sliceW = tileH * share;
+      const tiles = [];
+
+      for (let t = 0; t < columns; t++) {
+        const tileDiv = document.createElement("div");
+        tileDiv.className = "tgh-tile absolute will-change-transform";
+        tileDiv.style.left = `${(width / 2 - tileW / 2).toFixed(2)}px`;
+        tileDiv.style.top = `${((axisPct / 100) * height - tileH / 2).toFixed(2)}px`;
+        tileDiv.style.width = `${tileW.toFixed(2)}px`;
+        tileDiv.style.height = `${tileH.toFixed(2)}px`;
+        tileDiv.style.transformStyle = "preserve-3d";
+
+        const sliceImgs = [];
+        for (let k = 0; k < TGH_SLICES; k++) {
+          const sliceDiv = document.createElement("div");
+          sliceDiv.className = `absolute top-0 overflow-hidden bg-[#182420] ${k === 0 ? "rounded-l-xl" : ""} ${k === TGH_SLICES - 1 ? "rounded-r-xl" : ""}`;
+          sliceDiv.style.left = `${((tileW - sliceW) / 2).toFixed(2)}px`;
+          sliceDiv.style.width = k === TGH_SLICES - 1 ? `${sliceW.toFixed(2)}px` : `${(sliceW + 1).toFixed(2)}px`;
+          sliceDiv.style.height = `${tileH.toFixed(2)}px`;
+          const sliceAngle = (aspect / 2 - (k + 0.5) * share) * unitDeg;
+          sliceDiv.style.transform = turn(sliceAngle);
+
+          const imgEl = document.createElement("img");
+          imgEl.alt = "";
+          imgEl.draggable = false;
+          imgEl.decoding = "async";
+          imgEl.className = "absolute top-0 max-w-none object-cover";
+          imgEl.style.left = `${(-k * sliceW).toFixed(2)}px`;
+          imgEl.style.width = `${tileW.toFixed(2)}px`;
+          imgEl.style.height = `${tileH.toFixed(2)}px`;
+
+          sliceDiv.appendChild(imgEl);
+          tileDiv.appendChild(sliceDiv);
+          sliceImgs.push(imgEl);
+        }
+
+        stageEl.appendChild(tileDiv);
+        tiles.push({ el: tileDiv, sliceImgs, currentSrc: "" });
+      }
+
+      tghGeometry = { columns, pitchDeg, sweepDeg, limitDeg, radiusPx, tiles };
+      renderCylinderStep(0);
+    }
+
+    function renderCylinderStep(dtSec) {
+      if (!tghGeometry) return;
+      const { columns, pitchDeg, sweepDeg, limitDeg, radiusPx, tiles } = tghGeometry;
+      const totalImgs = CAFE_CYLINDER_IMAGES.length;
+
+      tghPhase += dtSec * tghTilesPerSec;
+
+      for (let t = 0; t < columns; t++) {
+        const rawPos = t + tghPhase;
+        const lap = Math.floor(rawPos / columns);
+        const modPos = ((rawPos % columns) + columns) % columns;
+        const angleDeg = -sweepDeg + modPos * pitchDeg;
+        const tile = tiles[t];
+
+        if (Math.abs(angleDeg) > limitDeg) {
+          if (tile.el.style.visibility !== "hidden") {
+            tile.el.style.visibility = "hidden";
+          }
+        } else {
+          if (tile.el.style.visibility !== "visible") {
+            tile.el.style.visibility = "visible";
+          }
+          tile.el.style.transform =
+            `translateZ(${radiusPx.toFixed(2)}px) rotateY(${angleDeg.toFixed(3)}deg) translateZ(-${radiusPx.toFixed(2)}px)`;
+        }
+
+        // Assign sequential cafe photo seamlessly while wrapped off-screen
+        const seqIndex = (((columns - 1 - t) + lap * columns) % totalImgs + totalImgs) % totalImgs;
+        const targetSrc = CAFE_CYLINDER_IMAGES[seqIndex].src;
+        if (tile.currentSrc !== targetSrc) {
+          tile.currentSrc = targetSrc;
+          for (let k = 0; k < tile.sliceImgs.length; k++) {
+            tile.sliceImgs[k].src = targetSrc;
+          }
+        }
+      }
+    }
+
+    function startCylinderLoop() {
+      if (tghRafId) cancelAnimationFrame(tghRafId);
+      tghLastTs = null;
+      const tick = (ts) => {
+        if (tghLastTs === null) tghLastTs = ts;
+        const dtSec = Math.min(0.05, (ts - tghLastTs) / 1000);
+        tghLastTs = ts;
+        renderCylinderStep(dtSec);
+        tghRafId = requestAnimationFrame(tick);
+      };
+      tghRafId = requestAnimationFrame(tick);
+    }
+
+    function toggleCylinderSpeed() {
+      tghTilesPerSec = tghTilesPerSec < 0.5 ? 0.68 : 0.34;
+      const label = document.getElementById("tgh-speed-label");
+      if (label) label.textContent = tghTilesPerSec < 0.5 ? "Smooth Glide" : "Breezy Flow";
+    }
+
+    function toggleCylinderCurve() {
+      tghCurveDeg = tghCurveDeg === 80 ? 38 : 80;
+      const label = document.getElementById("tgh-curve-label");
+      if (label) label.textContent = tghCurveDeg === 80 ? "Deep 80°" : "Subtle 38°";
+      buildTiltedCylinderHero();
+    }
+
+    // --------------------------------------------------------------------------
+    // F. INTERIOR HOTSPOTS CONTROLLER
+    // --------------------------------------------------------------------------
+    function selectHotspot(index) {
+      const hs = HOTSPOTS[index];
+      if (!hs) return;
+      const tag = document.getElementById("hotspot-tag");
+      const title = document.getElementById("hotspot-title");
+      const desc = document.getElementById("hotspot-desc");
+      if (tag) tag.textContent = hs.tag;
+      if (title) title.textContent = hs.title;
+      if (desc) desc.textContent = hs.desc;
+    }
+
+    // --------------------------------------------------------------------------
+    // G. SIGNATURE DISHES RENDERER
+    // --------------------------------------------------------------------------
+    function renderSignatureDishes() {
+      const grid = document.getElementById("signature-grid");
+      if (!grid) return;
+
+      grid.innerHTML = SIGNATURE_DISHES.map((dish, idx) => {
+        const staggerClass = idx % 3 === 1 ? "lg:mt-8" : idx % 3 === 2 ? "lg:mt-4" : "";
+        return `
+          <article class="section-reveal tilted-card ${staggerClass} rounded-[1.85rem] surface-marble border border-[var(--border-strong)] overflow-hidden shadow-lg flex flex-col justify-between">
+            <div>
+              <div class="photo-frame aspect-[4/3.2] relative cursor-pointer" onclick="openLightbox('${dish.img}', '${dish.name} · ₹${dish.price}', '${dish.note}')">
+                <img src="${dish.img}" alt="${dish.name} at cafey Goat" class="w-full h-full object-cover" loading="lazy" />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#0E1614]/75 backdrop-blur-sm text-[#FFF3D6] font-mono-code text-[10px]">
+                  ${dish.diet === "veg" ? "● VEG" : "▲ NON-VEG"}
+                </span>
+                <span class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-[#234B43] text-[#FFF3D6] font-mono-code text-xs font-bold shadow">
+                  ₹${dish.price}
+                </span>
+              </div>
+              <div class="p-5 space-y-2">
+                <span class="font-mono-code text-[11px] uppercase tracking-wider text-[var(--accent-teak)]">${dish.category}</span>
+                <h3 class="font-display font-bold text-xl leading-snug">${dish.name}</h3>
+                <p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">${dish.note}</p>
+                <p class="font-serif-editorial italic text-xs text-[var(--accent-teal)] dark:text-[#E2C69B] pt-1">
+                  ✦ ${dish.pairing}
+                </p>
+              </div>
+            </div>
+            <div class="px-5 pb-5 pt-2 flex items-center gap-2">
+              <button
+                type="button"
+                onclick="addToTray('${dish.id}', '${dish.name}', ${dish.price}, '${dish.img}')"
+                class="liquid-btn flex-1 py-2.5 rounded-full bg-[#234B43] hover:bg-[#1A3A34] text-[#FAF7F2] text-xs font-semibold cursor-pointer"
+              >
+                + Add to Table Tray
+              </button>
+              <button
+                type="button"
+                onclick="openLightbox('${dish.img}', '${dish.name} · ₹${dish.price}', '${dish.note}')"
+                class="px-3.5 py-2.5 rounded-full border border-[var(--border-strong)] text-xs font-mono-code hover:border-[#234B43] cursor-pointer"
+              >
+                View
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // --------------------------------------------------------------------------
+    // H. 3-STEP BREW & PLATE PAIRING CUSTOMIZER
+    // --------------------------------------------------------------------------
+    let selectedBrew = CUSTOMIZER_BREWS[0];
+    let selectedMod = CUSTOMIZER_MODS[0];
+    let selectedPlate = CUSTOMIZER_PLATES[0];
+
+    function renderCustomizer() {
+      const brewContainer = document.getElementById("customizer-brew-options");
+      const modContainer = document.getElementById("customizer-mod-options");
+      const plateContainer = document.getElementById("customizer-plate-options");
+      if (!brewContainer || !modContainer || !plateContainer) return;
+
+      brewContainer.innerHTML = CUSTOMIZER_BREWS.map((b) => {
+        const active = b.id === selectedBrew.id;
+        return `
+          <button type="button" onclick="pickCustomizerBrew('${b.id}')" class="p-3 rounded-2xl border text-left transition-all cursor-pointer ${active ? "bg-[#234B43] text-[#FAF7F2] border-[#234B43] shadow-md" : "bg-[var(--bg-primary)] border-[var(--border-strong)] hover:border-[#234B43]"}">
+            <span class="font-display font-bold text-xs sm:text-sm block leading-tight">${b.name}</span>
+            <span class="font-mono-code text-[11px] opacity-80 block mt-1">₹${b.price}</span>
+          </button>
+        `;
+      }).join("");
+
+      modContainer.innerHTML = CUSTOMIZER_MODS.map((m) => {
+        const active = m.id === selectedMod.id;
+        return `
+          <button type="button" onclick="pickCustomizerMod('${m.id}')" class="px-3.5 py-2 rounded-full border font-mono-code text-xs transition-all cursor-pointer ${active ? "bg-[#9C6B3F] text-[#FAF7F2] border-[#9C6B3F]" : "bg-[var(--bg-primary)] border-[var(--border-strong)] hover:border-[#9C6B3F]"}">
+            ${m.label}
+          </button>
+        `;
+      }).join("");
+
+      plateContainer.innerHTML = CUSTOMIZER_PLATES.map((p) => {
+        const active = p.id === selectedPlate.id;
+        return `
+          <button type="button" onclick="pickCustomizerPlate('${p.id}')" class="p-3 rounded-2xl border text-left flex items-center justify-between gap-2 transition-all cursor-pointer ${active ? "bg-[#234B43] text-[#FAF7F2] border-[#234B43] shadow-md" : "bg-[var(--bg-primary)] border-[var(--border-strong)] hover:border-[#234B43]"}">
+            <span class="font-display font-bold text-xs sm:text-sm leading-tight">${p.name}</span>
+            <span class="font-mono-code text-xs opacity-85 shrink-0">₹${p.price}</span>
+          </button>
+        `;
+      }).join("");
+
+      const total = selectedBrew.price + selectedMod.delta + selectedPlate.price;
+      const step1Tag = document.getElementById("customizer-step1-tag");
+      const step3Tag = document.getElementById("customizer-step3-tag");
+      const brewImg = document.getElementById("customizer-brew-img");
+      const plateImg = document.getElementById("customizer-plate-img");
+      const comboTitle = document.getElementById("customizer-combo-title");
+      const comboNote = document.getElementById("customizer-combo-note");
+      const comboPrice = document.getElementById("customizer-combo-price");
+
+      if (step1Tag) step1Tag.textContent = selectedBrew.name;
+      if (step3Tag) step3Tag.textContent = selectedPlate.name;
+      if (brewImg) brewImg.src = selectedBrew.img;
+      if (plateImg) plateImg.src = selectedPlate.img;
+      if (comboTitle) comboTitle.textContent = `${selectedBrew.name} + ${selectedPlate.name}`;
+      if (comboNote) comboNote.textContent = `${selectedMod.label} · ${selectedBrew.note} ${selectedPlate.note}`;
+      if (comboPrice) comboPrice.textContent = `₹${total}`;
+    }
+
+    function pickCustomizerBrew(id) {
+      const found = CUSTOMIZER_BREWS.find((b) => b.id === id);
+      if (found) {
+        selectedBrew = found;
+        renderCustomizer();
+      }
+    }
+
+    function pickCustomizerMod(id) {
+      const found = CUSTOMIZER_MODS.find((m) => m.id === id);
+      if (found) {
+        selectedMod = found;
+        renderCustomizer();
+      }
+    }
+
+    function pickCustomizerPlate(id) {
+      const found = CUSTOMIZER_PLATES.find((p) => p.id === id);
+      if (found) {
+        selectedPlate = found;
+        renderCustomizer();
+      }
+    }
+
+    function addCustomPairingToTray() {
+      const total = selectedBrew.price + selectedMod.delta + selectedPlate.price;
+      const comboId = `combo-${selectedBrew.id}-${selectedMod.id}-${selectedPlate.id}`;
+      const comboName = `Duo: ${selectedBrew.name} (${selectedMod.label}) + ${selectedPlate.name}`;
+      addToTray(comboId, comboName, total, selectedBrew.img);
+    }
+
+    // --------------------------------------------------------------------------
+    // I. 4-PANEL WALL MENU BOARD EXPLORER
+    // --------------------------------------------------------------------------
+    let currentDietFilter = "all";
+    let currentSearchQuery = "";
+    let currentMoodFilter = "all";
+
+    const MOOD_KEYWORDS = {
+      espresso: ["latte", "cappuccino", "espresso", "v60", "cold brew"],
+      velvet: ["chocolate", "frappe", "cheesecake", "smoothie", "iced tea"],
+      hearty: ["burger", "sandwich", "panini", "club"],
+      crunch: ["wings", "fries"]
+    };
+
+    const MOOD_DESCRIPTIONS = {
+      all: { title: "Full 16-Item Cafe Menu", sub: "Freshly pulled & plated on celadon" },
+      espresso: { title: "Specialty Espresso & V60 Bar", sub: "Double-shot roasts & manual drip extraction" },
+      velvet: { title: "Sweet, Dusted & Chilled Treats", sub: "Belgian hot cocoa, frappes & bakery jars" },
+      hearty: { title: "Grilled Burgers & Club Sandwiches", sub: "Served with house potato chips on stoneware" },
+      crunch: { title: "Crispy Shareables & Dips", sub: "Glazed herb wings & ribbed-boat fries" }
+    };
+
+    function renderMenuPanels() {
+      const container = document.getElementById("four-menu-panels");
+      if (!container) return;
+
+      const q = currentSearchQuery.trim().toLowerCase();
+
+      container.innerHTML = MENU_PANELS.map((panel) => {
+        const filteredItems = panel.items.filter((item) => {
+          const matchesDiet = currentDietFilter === "all" || item.diet === currentDietFilter;
+          const matchesQuery = !q || item.name.toLowerCase().includes(q) || panel.title.toLowerCase().includes(q);
+          const matchesMood = currentMoodFilter === "all" ||
+            (MOOD_KEYWORDS[currentMoodFilter] || []).some((kw) => item.name.toLowerCase().includes(kw));
+          return matchesDiet && matchesQuery && matchesMood;
+        });
+
+        const rowsHtml = filteredItems.length
+          ? filteredItems.map((item) => `
+              <div class="group flex items-center justify-between gap-3 py-3 border-b border-[var(--border-subtle)] last:border-b-0">
+                <div class="flex items-center gap-3 min-w-0">
+                  <img
+                    src="${item.img}"
+                    alt="${item.name}"
+                    class="w-11 h-11 rounded-xl object-cover border border-[var(--border-strong)] shrink-0 cursor-pointer"
+                    onclick="openLightbox('${item.img}', '${item.name} · ₹${item.price}', '${panel.title}')"
+                    loading="lazy"
+                  />
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span class="w-3.5 h-3.5 rounded-sm border flex items-center justify-center shrink-0 ${item.diet === "veg" ? "border-emerald-700" : "border-rose-700"}">
+                        <span class="w-1.5 h-1.5 rounded-full ${item.diet === "veg" ? "bg-emerald-700" : "bg-rose-700"}"></span>
+                      </span>
+                      <span class="font-semibold text-sm truncate group-hover:text-[var(--accent-teak)] transition-colors">${item.name}</span>
+                    </div>
+                    <span class="text-[11px] text-[var(--text-secondary)] block mt-0.5">${panel.subtitle}</span>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-2.5 shrink-0">
+                  <span class="font-mono-code font-semibold text-sm">₹${item.price}</span>
+                  <button
+                    type="button"
+                    onclick="addToTray('${item.id}', '${item.name}', ${item.price}, '${item.img}')"
+                    class="px-3 py-1.5 rounded-full bg-[#234B43]/12 hover:bg-[#234B43] text-[var(--accent-teal)] dark:text-[#FFF3D6] hover:text-[#FAF7F2] font-mono-code text-xs font-semibold transition-colors cursor-pointer"
+                  >
+                    + Add
+                  </button>
+                </div>
+              </div>
+            `).join("")
+          : `<p class="py-6 text-xs font-mono-code text-[var(--text-secondary)] text-center">No matching items on ${panel.panelNumber}.</p>`;
+
+        return `
+          <div class="rounded-3xl bg-[var(--bg-primary)] border-2 border-[#9C6B3F]/45 p-5 sm:p-6 shadow-md flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 pb-3 mb-2 border-b border-[#9C6B3F]/30">
+                <div>
+                  <span class="font-mono-code text-[10px] uppercase tracking-widest text-[var(--accent-teak)]">${panel.panelNumber}</span>
+                  <h3 class="font-display font-bold text-lg sm:text-xl">${panel.title}</h3>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-[#9C6B3F]/15 text-[var(--accent-teak)] font-mono-code text-[10px]">
+                  ${filteredItems.length} items
+                </span>
+              </div>
+              <div>${rowsHtml}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // --------------------------------------------------------------------------
+    // J. 10-FRAME LOOKBOOK GALLERY & LIGHTBOX
+    // --------------------------------------------------------------------------
+    let currentGalleryFilter = "all";
+    let currentLightboxIndex = -1;
+
+    function renderLookbookGallery() {
+      const grid = document.getElementById("lookbook-grid");
+      if (!grid) return;
+
+      const filtered = currentGalleryFilter === "all"
+        ? LOOKBOOK_PHOTOS
+        : LOOKBOOK_PHOTOS.filter((p) => p.cat === currentGalleryFilter);
+
+      grid.innerHTML = filtered.map((photo, idx) => {
+        const spanClass = idx === 0 || idx === 5 ? "col-span-2 row-span-2" : "col-span-1";
+        return `
+          <figure
+            onclick="openGalleryPhoto(${LOOKBOOK_PHOTOS.indexOf(photo)})"
+            class="${spanClass} photo-frame rounded-2xl sm:rounded-3xl border border-[var(--border-strong)] relative group cursor-pointer shadow-md aspect-[4/3]"
+          >
+            <img src="${photo.src}" alt="${photo.title}" class="w-full h-full object-cover" loading="lazy" />
+            <figcaption class="absolute inset-0 bg-gradient-to-t from-[#0E1614]/85 via-transparent to-transparent opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-3.5 sm:p-4 text-[#FAF7F2]">
+              <span class="font-mono-code text-[10px] uppercase text-[#E2C69B]">${photo.cat}</span>
+              <span class="font-display font-bold text-xs sm:text-sm leading-tight">${photo.title}</span>
+            </figcaption>
+          </figure>
+        `;
+      }).join("");
+    }
+
+    function openGalleryPhoto(index) {
+      const photo = LOOKBOOK_PHOTOS[index];
+      if (!photo) return;
+      currentLightboxIndex = index;
+      openLightbox(photo.src, photo.title, photo.desc, true);
+    }
+
+    function openLightbox(src, title, desc, isGallery = false) {
+      const modal = document.getElementById("lightbox-modal");
+      const panel = document.getElementById("lightbox-panel");
+      const img = document.getElementById("lightbox-img");
+      const titleEl = document.getElementById("lightbox-title");
+      const descEl = document.getElementById("lightbox-desc");
+      const counterEl = document.getElementById("lightbox-counter");
+      const prevBtn = document.getElementById("lightbox-prev-btn");
+      const nextBtn = document.getElementById("lightbox-next-btn");
+
+      if (!modal || !img) return;
+      if (!isGallery) currentLightboxIndex = -1;
+
+      img.src = src;
+      img.alt = title;
+      if (titleEl) titleEl.textContent = title;
+      if (descEl) descEl.textContent = desc;
+
+      if (currentLightboxIndex >= 0) {
+        if (counterEl) counterEl.textContent = `${currentLightboxIndex + 1} / ${LOOKBOOK_PHOTOS.length}`;
+        if (prevBtn) { prevBtn.classList.remove("hidden"); prevBtn.classList.add("flex"); }
+        if (nextBtn) { nextBtn.classList.remove("hidden"); nextBtn.classList.add("flex"); }
+      } else {
+        if (counterEl) counterEl.textContent = "";
+        if (prevBtn) { prevBtn.classList.add("hidden"); prevBtn.classList.remove("flex"); }
+        if (nextBtn) { nextBtn.classList.add("hidden"); nextBtn.classList.remove("flex"); }
+      }
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      requestAnimationFrame(() => {
+        modal.classList.remove("opacity-0");
+        if (panel) panel.classList.remove("scale-95");
+      });
+    }
+
+    function navigateLightbox(step) {
+      if (currentLightboxIndex < 0) return;
+      const next = (currentLightboxIndex + step + LOOKBOOK_PHOTOS.length) % LOOKBOOK_PHOTOS.length;
+      openGalleryPhoto(next);
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById("lightbox-modal");
+      const panel = document.getElementById("lightbox-panel");
+      if (!modal) return;
+      modal.classList.add("opacity-0");
+      if (panel) panel.classList.add("scale-95");
+      setTimeout(() => {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }, 260);
+    }
+
+    // --------------------------------------------------------------------------
+    // K. WHATSAPP PRE-ORDER TRAY DRAWER
+    // --------------------------------------------------------------------------
+    const orderTray = [];
+
+    function addToTray(id, name, price, img) {
+      const existing = orderTray.find((item) => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        orderTray.push({ id, name, price, img, qty: 1 });
+      }
+      updateTrayUI();
+      showToast(`Added "${name}" to your table tray`);
+    }
+
+    function updateTrayQty(id, delta) {
+      const idx = orderTray.findIndex((item) => item.id === id);
+      if (idx === -1) return;
+      orderTray[idx].qty += delta;
+      if (orderTray[idx].qty <= 0) {
+        orderTray.splice(idx, 1);
+      }
+      updateTrayUI();
+    }
+
+    function updateTrayUI() {
+      const badge = document.getElementById("tray-count-badge");
+      const list = document.getElementById("tray-items-list");
+      const subtotalEl = document.getElementById("tray-subtotal");
+
+      const totalCount = orderTray.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = orderTray.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      if (badge) badge.textContent = String(totalCount);
+      if (subtotalEl) subtotalEl.textContent = `₹${subtotal}`;
+      if (!list) return;
+
+      if (!orderTray.length) {
+        list.innerHTML = `
+          <div class="text-center py-12 space-y-2">
+            <p class="font-display font-bold text-base">Your table tray is empty</p>
+            <p class="text-xs text-[var(--text-secondary)]">Add lattes, burgers, wings, or fries from the 4-Panel Menu to pre-order on WhatsApp.</p>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = orderTray.map((item) => `
+        <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-[var(--bg-primary)] border border-[var(--border-subtle)]">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="${item.img}" alt="${item.name}" class="w-12 h-12 rounded-xl object-cover shrink-0" />
+            <div class="min-w-0">
+              <p class="font-semibold text-xs sm:text-sm truncate">${item.name}</p>
+              <p class="font-mono-code text-xs text-[var(--accent-teak)]">₹${item.price * item.qty}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="updateTrayQty('${item.id}', -1)" class="w-7 h-7 rounded-full border border-[var(--border-strong)] font-bold text-xs cursor-pointer">−</button>
+            <span class="font-mono-code text-xs font-bold w-4 text-center">${item.qty}</span>
+            <button type="button" onclick="updateTrayQty('${item.id}', 1)" class="w-7 h-7 rounded-full border border-[var(--border-strong)] font-bold text-xs cursor-pointer">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openOrderDrawer() {
+      const backdrop = document.getElementById("order-drawer-backdrop");
+      const drawer = document.getElementById("order-drawer");
+      if (!backdrop || !drawer) return;
+      backdrop.classList.remove("hidden");
+      requestAnimationFrame(() => {
+        backdrop.classList.remove("opacity-0");
+        drawer.classList.remove("translate-x-full");
+      });
+    }
+
+    function closeOrderDrawer() {
+      const backdrop = document.getElementById("order-drawer-backdrop");
+      const drawer = document.getElementById("order-drawer");
+      if (!backdrop || !drawer) return;
+      backdrop.classList.add("opacity-0");
+      drawer.classList.add("translate-x-full");
+      setTimeout(() => backdrop.classList.add("hidden"), 280);
+    }
+
+    function sendTrayToWhatsApp() {
+      if (!orderTray.length) {
+        showToast("Add at least one item from the menu first!");
+        return;
+      }
+      const lines = orderTray.map((i) => `• ${i.qty}x ${i.name} (₹${i.price * i.qty})`).join("\n");
+      const total = orderTray.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const msg = `Hi cafey Goat (Dollars Colony)! I'd like to pre-order:\n\n${lines}\n\nEstimated Total: ₹${total}`;
+      window.open(`https://wa.me/919019596754?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    }
+
+    // --------------------------------------------------------------------------
+    // L. RESERVATION, ADDRESS COPY & FAQ ACCORDION
+    // --------------------------------------------------------------------------
+    let guestCount = 2;
+    function adjustGuests(delta) {
+      guestCount = Math.min(12, Math.max(1, guestCount + delta));
+      const el = document.getElementById("guest-count-val");
+      if (el) el.textContent = String(guestCount);
+    }
+
+    function jumpToReserveWithZone(zoneName) {
+      const selectEl = document.getElementById("res-seating");
+      if (selectEl) selectEl.value = zoneName;
+      showToast(`Selected "${zoneName}"`);
+      const target = document.getElementById("visit-reserve");
+      if (target) target.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function copyCafeAddress() {
+      const addr = "cafey Goat, 19, 1st Main Rd, near Bank of Baroda, AGS Layout, Dollars Colony, R.M.V. 2nd Stage, Bengaluru, Karnataka 560094";
+      const tempInput = document.createElement("textarea");
+      tempInput.value = addr;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand("copy");
+        const labelEl = document.getElementById("copy-address-label");
+        if (labelEl) labelEl.textContent = "Address Copied ✓";
+        showToast("Dollars Colony address copied to clipboard!");
+        setTimeout(() => {
+          const resetEl = document.getElementById("copy-address-label");
+          if (resetEl) resetEl.textContent = "Copy Full Address";
+        }, 2500);
+      } catch (err) {
+        showToast("Address: 19, 1st Main Rd, Dollars Colony, Bengaluru");
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    function renderFaqAccordion() {
+      const list = document.getElementById("faq-accordion-list");
+      if (!list) return;
+
+      list.innerHTML = FAQ_ITEMS.map((item, idx) => `
+        <div class="faq-item rounded-2xl surface-marble border border-[var(--border-strong)] overflow-hidden">
+          <button
+            type="button"
+            onclick="toggleFaqItem(this)"
+            aria-expanded="false"
+            class="w-full px-5 sm:px-6 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-base sm:text-lg cursor-pointer"
+          >
+            <span>${item.q}</span>
+            <span class="faq-chevron font-mono-code text-sm text-[var(--accent-teak)] transition-transform duration-300">+</span>
+          </button>
+          <div class="faq-answer-wrap">
+            <div class="faq-answer-inner">
+              <p class="px-5 sm:px-6 pb-5 text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed border-t border-[var(--border-subtle)] pt-3">
+                ${item.a}
+              </p>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleFaqItem(btn) {
+      const item = btn.closest(".faq-item");
+      const chevron = btn.querySelector(".faq-chevron");
+      if (!item) return;
+      const isOpen = item.classList.toggle("open");
+      btn.setAttribute("aria-expanded", String(isOpen));
+      if (chevron) chevron.textContent = isOpen ? "−" : "+";
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById("toast-banner");
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.remove("opacity-0", "translate-y-3");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-3");
+      }, 2800);
+    }
+
+    // --------------------------------------------------------------------------
+    // M. INITIALIZATION, LENIS SMOOTH SCROLL & GSAP / ANIME.JS CHOREOGRAPHY
+    // --------------------------------------------------------------------------
+    function initEspressoAnodizedInk() {
+      const canvas = document.getElementById('cafey-goat-anodized-ink-canvas');
+      if (!canvas) return;
+      const gl = canvas.getContext('webgl2', { alpha:false, antialias:false, depth:false, powerPreference:'high-performance' });
+      if (!gl) return;
+      const vert = `#version 300 es
+      void main(){ vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2)); gl_Position=vec4(p*2.0-1.0,0.0,1.0); }`;
+      const frag = `#version 300 es
+      precision highp float;
+      uniform vec2 uRes; uniform float uTime; uniform vec2 uMouse;
+      uniform vec3 uDeep; uniform vec3 uInk; uniform vec3 uSheen;
+      out vec4 outColor;
+      float hash21(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
+      float noise(vec2 p){ vec2 i=floor(p),f=fract(p),u=f*f*(3.0-2.0*f); return mix(mix(hash21(i),hash21(i+vec2(1,0)),u.x),mix(hash21(i+vec2(0,1)),hash21(i+vec2(1,1)),u.x),u.y); }
+      float fbm(vec2 p){ float v=0.0,a=.5; mat2 r=mat2(1.6,1.2,-1.2,1.6); for(int i=0;i<4;i++){v+=a*noise(p);p=r*p;a*=.5;} return v; }
+      float field(vec2 p,float t){ vec2 q=p+.52*vec2(fbm(p*.9+vec2(t*.07,0.)),fbm(p*.9+vec2(3.1,-t*.05))); float s=.58; for(float i=1.;i<5.;i++){q.x+=s*sin(q.y*i+t*.5);q.y+=s*cos(q.x*i+t*.5);s*=.6;} return sin(q.x*2.+q.y*2.); }
+      void main(){ vec2 uv=(gl_FragCoord.xy-.5*uRes)/uRes.y; float t=uTime; vec2 p=uv-uMouse*.035; vec2 d=p-uMouse; float twist=.45*1.5*exp(-dot(d,d)*9.); float c=cos(twist),s=sin(twist); p=uMouse+mat2(c,-s,s,c)*d; vec2 q=p*2.7+vec2(.9,.5);
+      float e=.012,h=field(q,t),hx=field(q+vec2(e,0),t),hy=field(q+vec2(0,e),t); vec3 n=normalize(vec3((h-hx)/e*.12,(h-hy)/e*.12,1.));
+      float pat=smoothstep(.22,.72,h); vec3 col=mix(uDeep,uInk,pat); col*=.58+.68*smoothstep(.35,.98,h);
+      vec3 L=normalize(vec3((uMouse-uv)*1.2,0.)+vec3(-.35,.5,.8)); vec3 H=normalize(L+vec3(0,0,1)); float spec=pow(max(dot(n,H),0.),58.); float fres=pow(1.-n.z,1.5);
+      vec3 film=.5+.5*cos(6.28318*(fres*1.3+h*.18+vec3(0.,.33,.67))); vec3 sheenCol=mix(uSheen,uSheen*film*1.35,.32*pat);
+      col+=sheenCol*spec*.95*(.12+.88*pat); col+=mix(uInk,film*uInk.r+uInk*.5,.4)*fres*.38*pat;
+      float dist=length(uv-uMouse); col+=uInk*(.1/(dist+.1))*.13; float vig=smoothstep(1.25,.15,length(uv*vec2(.85,1.))); col*=mix(1.,vig,.38);
+      float grain=hash21(gl_FragCoord.xy+fract(t*7.13)*vec2(97.3,41.7)); col+=(grain-.5)*.012; outColor=vec4(clamp(col,0.,1.),1.); }`;
+      function shader(type, source){ const sh=gl.createShader(type); gl.shaderSource(sh,source); gl.compileShader(sh); if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS)){ console.error('Anodized ink shader:',gl.getShaderInfoLog(sh)); return null;} return sh; }
+      const vs=shader(gl.VERTEX_SHADER,vert), fs=shader(gl.FRAGMENT_SHADER,frag); if(!vs||!fs)return;
+      const program=gl.createProgram(); gl.attachShader(program,vs); gl.attachShader(program,fs); gl.linkProgram(program);
+      if(!gl.getProgramParameter(program,gl.LINK_STATUS)){console.error('Anodized ink link:',gl.getProgramInfoLog(program));return;}
+      const vao=gl.createVertexArray(); gl.bindVertexArray(vao); gl.useProgram(program);
+      const loc={res:gl.getUniformLocation(program,'uRes'),time:gl.getUniformLocation(program,'uTime'),mouse:gl.getUniformLocation(program,'uMouse'),deep:gl.getUniformLocation(program,'uDeep'),ink:gl.getUniformLocation(program,'uInk'),sheen:gl.getUniformLocation(program,'uSheen')};
+      // Mode-specific Cafey Goat palettes: warm celadon by day, deep forest teal after hours.
+      const setPalette = (dark) => {
+        if (dark) {
+          // Dark mode: deep forest base, rich teal flow, warm champagne reflections.
+          gl.uniform3f(loc.deep, 0.055, 0.086, 0.078); // #0E1614
+          gl.uniform3f(loc.ink, 0.180, 0.390, 0.345); // #2E6358
+          gl.uniform3f(loc.sheen, 0.860, 0.780, 0.610); // #DB C79C-like champagne
+        } else {
+          // Light mode: warm plaster base, muted celadon flow, soft champagne sheen.
+          gl.uniform3f(loc.deep, 0.949, 0.922, 0.867); // #F2EBDD
+          gl.uniform3f(loc.ink, 0.659, 0.725, 0.627); // #A8B9A0
+          gl.uniform3f(loc.sheen, 0.847, 0.725, 0.545); // #D8B98B
+        }
+      };
+      let w=0,h=0,frame=0,start=performance.now(),mouseX=0.12,mouseY=0.08,active=false;
+      const resize=()=>{const d=Math.min(devicePixelRatio||1,1.5);w=Math.max(1,Math.round(innerWidth*d));h=Math.max(1,Math.round(innerHeight*d));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;} gl.viewport(0,0,w,h);};
+      const onMove=e=>{mouseX=(e.clientX/innerWidth-.5)*(innerWidth/innerHeight);mouseY=-(e.clientY/innerHeight-.5);active=true;};
+      const draw=now=>{if(document.documentElement.classList.contains('pink-mode')){frame=0;return;} resize(); if(!active){const t=(now-start)/1000;mouseX=Math.sin(t*.21)*.32*(w/h);mouseY=Math.sin(t*.17+1.3)*.22;} gl.useProgram(program);gl.bindVertexArray(vao);gl.uniform2f(loc.res,w,h);gl.uniform1f(loc.time,(now-start)/1000*.72);gl.uniform2f(loc.mouse,mouseX,mouseY);gl.drawArrays(gl.TRIANGLES,0,3);frame=requestAnimationFrame(draw);};
+      const sync=()=>{
+        const dark=document.documentElement.classList.contains('dark');
+        const on=!document.documentElement.classList.contains('pink-mode');
+        gl.useProgram(program);
+        setPalette(dark);
+        canvas.style.display=on?'block':'none';
+        if(on&&!frame){start=performance.now();frame=requestAnimationFrame(draw);}
+        else if(!on&&frame){cancelAnimationFrame(frame);frame=0;}
+      };
+      addEventListener('resize',resize,{passive:true});addEventListener('pointermove',onMove,{passive:true});new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['class']});resize();sync();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      updateLiveStatus();
+      initEspressoAnodizedInk();
+      setInterval(updateLiveStatus, 60000);
+
+      // Default date = today
+      const dateInput = document.getElementById("res-date");
+      if (dateInput) {
+        dateInput.value = new Date().toISOString().split("T")[0];
+      }
+
+      // Render dynamic sections
+      renderSignatureDishes();
+      renderCustomizer();
+      renderMenuPanels();
+      renderLookbookGallery();
+      renderFaqAccordion();
+      updateTrayUI();
+      preloadCylinderImages();
+      buildTiltedCylinderHero();
+      startCylinderLoop();
+
+      // ResizeObserver for 3D Cylinder
+      const cylinderEl = document.getElementById("tilted-cylinder-hero");
+      if (cylinderEl && "ResizeObserver" in window) {
+        const ro = new ResizeObserver(() => buildTiltedCylinderHero());
+        ro.observe(cylinderEl);
+      }
+
+      // Auto-cycle hero floating card every 4.5s
+      setInterval(cycleHeroFloatCard, 4500);
+
+      // Theme toggle listener
+      const themeBtn = document.getElementById("theme-toggle-btn");
+      if (themeBtn) {
+        themeBtn.addEventListener("click", () => {
+          const isDark = document.documentElement.classList.contains("dark");
+          setTheme(isDark ? "light" : "dark");
+        });
+      }
+
+      // Order Tray open/close listeners
+      const openTrayBtn = document.getElementById("open-tray-btn");
+      const trayBackdrop = document.getElementById("order-drawer-backdrop");
+      if (openTrayBtn) openTrayBtn.addEventListener("click", openOrderDrawer);
+      if (trayBackdrop) {
+        trayBackdrop.addEventListener("click", (e) => {
+          if (e.target === trayBackdrop) closeOrderDrawer();
+        });
+      }
+
+      // Lightbox backdrop click & keyboard shortcuts
+      const lightboxModal = document.getElementById("lightbox-modal");
+      if (lightboxModal) {
+        lightboxModal.addEventListener("click", (e) => {
+          if (e.target === lightboxModal) closeLightbox();
+        });
+      }
+
+      document.addEventListener("keydown", (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+          e.preventDefault();
+          const searchInput = document.getElementById("menu-search-input");
+          if (searchInput) searchInput.focus();
+        }
+        if (e.key === "Escape") {
+          closeLightbox();
+          closeOrderDrawer();
+        }
+        if (e.key === "ArrowRight" && currentLightboxIndex >= 0) navigateLightbox(1);
+        if (e.key === "ArrowLeft" && currentLightboxIndex >= 0) navigateLightbox(-1);
+      });
+
+      // Menu search & dietary filters
+      const searchInput = document.getElementById("menu-search-input");
+      if (searchInput) {
+        searchInput.addEventListener("input", (e) => {
+          currentSearchQuery = e.target.value;
+          renderMenuPanels();
+        });
+      }
+
+      document.querySelectorAll(".diet-filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentDietFilter = btn.getAttribute("data-diet") || "all";
+          document.querySelectorAll(".diet-filter-btn").forEach((b) => {
+            b.className = "diet-filter-btn px-3 py-1.5 rounded-full text-[var(--text-secondary)] cursor-pointer";
+          });
+          btn.className = "diet-filter-btn px-3 py-1.5 rounded-full bg-[#234B43] text-[#FAF7F2] font-semibold cursor-pointer";
+          renderMenuPanels();
+        });
+      });
+
+      // Craving Mood filter pills
+      document.querySelectorAll(".mood-pill-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentMoodFilter = btn.getAttribute("data-mood") || "all";
+          document.querySelectorAll(".mood-pill-btn").forEach((b) => {
+            b.className = "mood-pill-btn liquid-btn px-3.5 py-1.5 rounded-full border border-[var(--border-strong)] text-xs font-medium cursor-pointer";
+          });
+          btn.className = "mood-pill-btn liquid-btn px-3.5 py-1.5 rounded-full bg-[#234B43] text-[#FAF7F2] text-xs font-semibold cursor-pointer";
+          const meta = MOOD_DESCRIPTIONS[currentMoodFilter] || MOOD_DESCRIPTIONS.all;
+          const mTitle = document.getElementById("mood-readout-title");
+          const mSub = document.getElementById("mood-readout-sub");
+          if (mTitle) mTitle.textContent = meta.title;
+          if (mSub) mSub.textContent = meta.sub;
+          renderMenuPanels();
+        });
+      });
+
+      // Gallery filter buttons
+      document.querySelectorAll(".gallery-filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentGalleryFilter = btn.getAttribute("data-gallery-filter") || "all";
+          document.querySelectorAll(".gallery-filter-btn").forEach((b) => {
+            b.className = "gallery-filter-btn px-3.5 py-1.5 rounded-full text-[var(--text-secondary)] cursor-pointer";
+          });
+          btn.className = "gallery-filter-btn px-3.5 py-1.5 rounded-full bg-[#234B43] text-[#FAF7F2] font-semibold cursor-pointer";
+          renderLookbookGallery();
+        });
+      });
+
+      // Reservation form submission -> WhatsApp
+      const resForm = document.getElementById("reservation-form");
+      if (resForm) {
+        resForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const name = document.getElementById("res-name")?.value || "Guest";
+          const date = document.getElementById("res-date")?.value || "";
+          const time = document.getElementById("res-time")?.value || "";
+          const seating = document.getElementById("res-seating")?.value || "";
+          const msg = `Hi cafey Goat (Dollars Colony)! I'd like to reserve a table:\n\n• Name: ${name}\n• Guests: ${guestCount}\n• Date: ${date}\n• Time: ${time}\n• Preferred Corner: ${seating}`;
+          window.open(`https://wa.me/919019596754?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+          showToast("Opening WhatsApp to confirm your table!");
+        });
+      }
+
+      // Cursor Spotlight & 3D Tilt Specular Glare
+      const spotlight = document.getElementById("cursor-spotlight");
+      window.addEventListener("pointermove", (e) => {
+        if (spotlight) {
+          spotlight.style.setProperty("--spot-x", `${e.clientX}px`);
+          spotlight.style.setProperty("--spot-y", `${e.clientY}px`);
+        }
+      }, { passive: true });
+
+      document.addEventListener("pointermove", (e) => {
+        const card = e.target.closest(".tilted-card");
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const rx = ((y / rect.height) - 0.5) * -6;
+        const ry = ((x / rect.width) - 0.5) * 6;
+        card.style.setProperty("--glare-x", `${x}px`);
+        card.style.setProperty("--glare-y", `${y}px`);
+        card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+      }, { passive: true });
+
+      document.addEventListener("pointerout", (e) => {
+        const card = e.target.closest(".tilted-card");
+        if (card && !card.contains(e.relatedTarget)) {
+          card.style.transform = "";
+        }
+      });
+
+      // Tactile Magnetic Cursor-Pull & Click Ripple on Buttons
+      document.addEventListener("pointermove", (e) => {
+        const btn = e.target.closest(".liquid-btn");
+        if (!btn) return;
+        const rect = btn.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        btn.style.setProperty("--btn-x", `${x}px`);
+        btn.style.setProperty("--btn-y", `${y}px`);
+
+        if (btn.classList.contains("magnetic-btn")) {
+          const pullX = ((x / rect.width) - 0.5) * 9;
+          const pullY = ((y / rect.height) - 0.5) * 7;
+          btn.style.transform = `translate3d(${pullX.toFixed(1)}px, ${pullY.toFixed(1)}px, 0)`;
+        }
+      }, { passive: true });
+
+      document.addEventListener("pointerout", (e) => {
+        const magBtn = e.target.closest(".magnetic-btn");
+        if (magBtn && !magBtn.contains(e.relatedTarget)) {
+          magBtn.style.transform = "";
+        }
+      });
+
+      document.addEventListener("click", (e) => {
+        const btn = e.target.closest(".liquid-btn");
+        if (!btn) return;
+        const rect = btn.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        const wave = document.createElement("span");
+        wave.className = "btn-ripple-wave";
+        wave.style.width = `${size}px`;
+        wave.style.height = `${size}px`;
+        wave.style.left = `${e.clientX - rect.left - size / 2}px`;
+        wave.style.top = `${e.clientY - rect.top - size / 2}px`;
+        btn.appendChild(wave);
+        setTimeout(() => wave.remove(), 680);
+      });
+
+      // Anime.js Logo Stroke-to-Fill Entrance
+      if (window.anime) {
+        const logoPath = document.getElementById("goat-logo-path");
+        if (logoPath) {
+          anime({
+            targets: logoPath,
+            strokeDashoffset: [anime.setDashoffset, 0],
+            easing: "easeInOutSine",
+            duration: 1400,
+            complete: () => {
+              logoPath.setAttribute("fill", "#FFF3D6");
+            }
+          });
+        }
+      }
+
+      // Lenis + GSAP ScrollTrigger Choreography
+      let lenis = null;
+      if (window.Lenis && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        lenis = new Lenis({ lerp: 0.085, smoothWheel: true });
+        if (window.gsap && window.ScrollTrigger) {
+          gsap.registerPlugin(ScrollTrigger);
+          lenis.on("scroll", ScrollTrigger.update);
+          gsap.ticker.add((time) => lenis.raf(time * 1000));
+          gsap.ticker.lagSmoothing(0);
+        } else {
+          const raf = (time) => {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+          };
+          requestAnimationFrame(raf);
+        }
+      }
+
+      // Smooth Anchor Navigation
+      document.querySelectorAll("[data-scroll-to]").forEach((anchor) => {
+        anchor.addEventListener("click", (e) => {
+          const targetSel = anchor.getAttribute("data-scroll-to");
+          const targetEl = targetSel ? document.querySelector(targetSel) : null;
+          if (targetEl) {
+            e.preventDefault();
+            if (lenis) {
+              lenis.scrollTo(targetEl, { offset: -72 });
+            } else {
+              targetEl.scrollIntoView({ behavior: "smooth" });
+            }
+          }
+        });
+      });
+
+      // Navigation active-state tracking + compact floating header on scroll.
+      const navShell = document.getElementById("main-navigation");
+      const navLinks = Array.from(document.querySelectorAll("#primary-nav-links [data-scroll-to]"));
+      const dockLinks = Array.from(document.querySelectorAll("#mobile-quick-dock [data-scroll-to]"));
+      const navTargets = navLinks.map((link) => document.querySelector(link.getAttribute("data-scroll-to"))).filter(Boolean);
+      const setActiveNavigation = (targetId) => {
+        [...navLinks, ...dockLinks].forEach((link) => {
+          const active = link.getAttribute("data-scroll-to") === `#${targetId}`;
+          link.classList.toggle("is-active", active);
+          if (active) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
+        });
+      };
+      if ("IntersectionObserver" in window && navTargets.length) {
+        const sectionObserver = new IntersectionObserver((entries) => {
+          const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+          if (visible) setActiveNavigation(visible.target.id);
+        }, { rootMargin: "-22% 0px -58% 0px", threshold: [0, .12, .3, .55] });
+        navTargets.forEach((section) => sectionObserver.observe(section));
+      }
+      const updateNavScrollState = () => {
+        if (navShell) navShell.classList.toggle("is-scrolled", window.scrollY > 36);
+      };
+      updateNavScrollState();
+      window.addEventListener("scroll", updateNavScrollState, { passive: true });
+
+      // Scroll Progress Hairline & Velocity Skew
+      const progressBar = document.getElementById("scroll-progress-bar");
+      const marqueeShell = document.querySelector(".marquee-skew-shell");
+      let lastScrollY = window.scrollY;
+
+      window.addEventListener("scroll", () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        if (progressBar && docHeight > 0) {
+          progressBar.style.width = `${Math.min(100, (scrollTop / docHeight) * 100)}%`;
+        }
+        if (marqueeShell) {
+          const delta = Math.max(-18, Math.min(18, scrollTop - lastScrollY));
+          marqueeShell.style.transform = `skewX(${(-delta * 0.14).toFixed(2)}deg)`;
+          clearTimeout(marqueeShell._skewReset);
+          marqueeShell._skewReset = setTimeout(() => {
+            marqueeShell.style.transform = "skewX(0deg)";
+          }, 120);
+        }
+        lastScrollY = scrollTop;
+      }, { passive: true });
+
+      // GSAP Hero, Number Tickers & Scroll-Scrubbed Parallax Reveals
+      if (window.gsap) {
+        gsap.from(".hero-title-line", {
+          yPercent: 105,
+          duration: 0.9,
+          stagger: 0.12,
+          ease: "power3.out"
+        });
+        gsap.from(".hero-stagger", {
+          y: 22,
+          opacity: 0,
+          duration: 0.75,
+          stagger: 0.1,
+          delay: 0.25,
+          ease: "power2.out"
+        });
+
+        // Animated Trust Metric Count-Up (4.8★, 553+, ₹800)
+        document.querySelectorAll(".num-ticker").forEach((el) => {
+          const target = parseFloat(el.getAttribute("data-target") || "0");
+          const decimals = parseInt(el.getAttribute("data-decimals") || "0", 10);
+          const counter = { val: 0 };
+          gsap.to(counter, {
+            val: target,
+            duration: 1.6,
+            delay: 0.45,
+            ease: "power2.out",
+            onUpdate: () => {
+              el.textContent = counter.val.toFixed(decimals);
+            }
+          });
+        });
+
+        if (window.ScrollTrigger) {
+          // Scroll-scrubbed vertical parallax between hero facade & floating latte card
+          gsap.to("#hero-latte-float", {
+            y: -36,
+            ease: "none",
+            scrollTrigger: {
+              trigger: "#hero-exterior-parallax",
+              start: "top 20%",
+              end: "bottom top",
+              scrub: 0.8
+            }
+          });
+
+          gsap.utils.toArray(".section-reveal").forEach((el) => {
+            gsap.from(el, {
+              y: 32,
+              scale: 0.985,
+              opacity: 0,
+              duration: 0.8,
+              ease: "power3.out",
+              scrollTrigger: {
+                trigger: el,
+                start: "top 86%",
+                once: true
+              }
+            });
+          });
+        }
+      }
+    });
+  </script>
+</body>
+</html>
