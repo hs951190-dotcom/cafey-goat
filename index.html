@@ -646,6 +646,50 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto !important; }
     }
+
+    /* Unified navigation: show the same section links on phones and laptops. */
+    @media (max-width: 1279px) {
+      .cafey-nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px 10px;
+        padding: 10px 12px;
+        border-radius: 20px;
+      }
+      .cafey-nav > a { order: 1; }
+      .cafey-nav > div:last-child { order: 2; margin-left: auto; }
+      #primary-nav-links {
+        display: flex !important;
+        order: 3;
+        flex: 0 0 100%;
+        width: 100%;
+        justify-content: flex-start;
+        gap: 5px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        white-space: nowrap;
+        padding: 3px 1px 5px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        mask-image: linear-gradient(to right, #000 0%, #000 92%, transparent 100%);
+      }
+      #primary-nav-links::-webkit-scrollbar { display: none; }
+      #primary-nav-links .nav-link { flex: 0 0 auto; font-size: 12px; padding: 8px 10px; }
+      #mobile-quick-dock { display: none !important; }
+      main { padding-top: 9.5rem; }
+    }
+    @media (max-width: 639px) {
+      .cafey-nav { width: min(calc(100% - 1rem), 80rem); gap: 7px 6px; padding: 8px 9px; }
+      .cafey-nav > a { gap: 7px; }
+      .cafey-nav > a > div:first-child { width: 34px; height: 34px; }
+      .cafey-nav > a .font-display { font-size: 14px; }
+      .cafey-nav > a .font-kannada { font-size: 10px; }
+      #live-status-text { max-width: 104px; font-size: 9px; }
+      #theme-toggle-btn, #open-tray-btn { min-height: 34px; padding: 6px 8px; font-size: 10px; }
+      #primary-nav-links .nav-link { font-size: 11px; padding: 7px 9px; }
+      main { padding-top: 9rem; }
+    }
   </style>
 </head>
 <body class="plaster-canvas antialiased selection:bg-[#234B43] selection:text-[#FFF3D6]">
