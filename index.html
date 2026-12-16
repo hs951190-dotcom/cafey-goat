@@ -504,7 +504,7 @@
   
     /* Cafey Goat light-mode Anodized Ink: warm plaster, celadon and champagne. */
     html:not(.dark):not(.pink-mode) {
-      background: #F2EBDD;
+      background: #E8D9C8;
     }
     html:not(.dark):not(.pink-mode) body {
       background-color: transparent !important;
@@ -524,7 +524,7 @@
       display: none;
       z-index: 0;
       pointer-events: none;
-      background: #F2EBDD;
+      background: #E8D9C8;
     }
     html:not(.dark):not(.pink-mode) #cafey-goat-anodized-ink-canvas { display: block; }
     html.dark #cafey-goat-anodized-ink-canvas { background: #0E1614; display: block; }
@@ -3073,10 +3073,10 @@
           gl.uniform3f(loc.ink, 0.180, 0.390, 0.345); // #2E6358
           gl.uniform3f(loc.sheen, 0.860, 0.780, 0.610); // #DB C79C-like champagne
         } else {
-          // Light mode: warm plaster base, muted celadon flow, soft champagne sheen.
-          gl.uniform3f(loc.deep, 0.949, 0.922, 0.867); // #F2EBDD
-          gl.uniform3f(loc.ink, 0.659, 0.725, 0.627); // #A8B9A0
-          gl.uniform3f(loc.sheen, 0.847, 0.725, 0.545); // #D8B98B
+          // Light mode: warm sand base with a deeper sage-green flow and highlight.
+          gl.uniform3f(loc.deep, 0.910, 0.875, 0.831); // #E8DFD4 — warm sand base
+          gl.uniform3f(loc.ink, 0.569, 0.678, 0.514); // #91AD83 — deeper sage green
+          gl.uniform3f(loc.sheen, 0.627, 0.725, 0.561); // #A0B98F — muted sage highlight
         }
       };
       let w=0,h=0,frame=0,start=performance.now(),mouseX=0.12,mouseY=0.08,active=false;
